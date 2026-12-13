@@ -18,7 +18,7 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #000c6c;
             min-height: 100vh;
             padding: 10px;
             line-height: 1.6;
@@ -27,26 +27,26 @@
         .container {
             max-width: 600px;
             margin: 20px auto;
-            background: white;
+            background: #f8f4ee;
             border-radius: 15px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             overflow: hidden;
         }
         
         header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #f8f4ee;
+            color: #00003e;
             padding: 25px 20px;
             text-align: center;
         }
         
         header h1 {
-            font-size: 24px;
+            font-size: 25px;
             margin-bottom: 8px;
         }
         
         .subtitle {
-            font-size: 14px;
+            font-size: 15px;
             opacity: 0.95;
         }
         
@@ -69,8 +69,8 @@
         }
         
         .step h2 {
-            color: #667eea;
-            font-size: 20px;
+            color: #000c6c;
+            font-size: 21px;
             margin-bottom: 20px;
         }
         
@@ -79,13 +79,13 @@
             margin-bottom: 8px;
             color: #555;
             font-weight: 500;
-            font-size: 14px;
+            font-size: 15px;
         }
         
         select, input[type="number"] {
             width: 100%;
             padding: 12px;
-            font-size: 16px;
+            font-size: 17px;
             border: 2px solid #e0e0e0;
             border-radius: 8px;
             margin-bottom: 20px;
@@ -94,7 +94,7 @@
         input[type="text"] {
             width: 100%;
             padding: 12px;
-            font-size: 16px;
+            font-size: 17px;
             border: 2px solid #e0e0e0;
             border-radius: 8px;
             margin-bottom: 5px;
@@ -102,7 +102,7 @@
         
         #autocomplete-results {
             background: white;
-            border: 2px solid #667eea;
+            border: 2px solid #000c6c;
             border-top: none;
             border-radius: 0 0 8px 8px;
             max-height: 200px;
@@ -117,7 +117,7 @@
         }
         
         .autocomplete-item:hover {
-            background: #f8f9ff;
+            background: #eeeef8;
         }
         
         .autocomplete-item:last-child {
@@ -126,7 +126,7 @@
         
         select:focus, input:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #000c6c;
         }
         
         .radio-group {
@@ -147,8 +147,8 @@
         }
         
         .radio-group label:hover {
-            border-color: #667eea;
-            background: #f8f9ff;
+            border-color: #000c6c;
+            background: #eeeef8;
         }
         
         .radio-group input[type="radio"]:checked + span {
@@ -157,14 +157,14 @@
         
         .indication-text {
             display: block;
-            font-size: 15px;
+            font-size: 16px;
             color: #333;
             margin-bottom: 3px;
         }
         
         .source-text {
-            font-size: 12px;
-            color: #667eea;
+            font-size: 13px;
+            color: #000c6c;
             font-style: italic;
         }
         
@@ -184,7 +184,7 @@
         button {
             flex: 1;
             padding: 12px 20px;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 600;
             border: none;
             border-radius: 8px;
@@ -198,13 +198,13 @@
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #000c6c;
             color: white;
         }
         
         .btn-primary:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 4px 12px rgba(0, 12, 108, 0.35);
         }
         
         .btn-secondary {
@@ -217,13 +217,13 @@
         }
         
         .btn-success {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            background: #b4491c;
             color: white;
-            font-size: 18px;
+            font-size: 19px;
         }
         
         .result-card {
-            background: #f8f9ff;
+            background: #eeeef8;
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
@@ -241,29 +241,29 @@
         }
         
         .result-section h3 {
-            color: #667eea;
-            font-size: 16px;
+            color: #000c6c;
+            font-size: 17px;
             margin-bottom: 10px;
         }
         
         .highlight {
-            background: linear-gradient(135deg, #fff5e6 0%, #ffe6f0 100%);
+            background: #f8e6dc;
             padding: 15px;
             border-radius: 8px;
-            border: 2px solid #667eea;
+            border: 2px solid #000c6c;
         }
         
         .administration-text {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 700;
             color: #000;
         }
         
         .important {
-            background: #fff9e6;
+            background: #f8e6dc;
             padding: 15px;
             border-radius: 8px;
-            border-left: 4px solid #ff9800;
+            border-left: 4px solid #b4491c;
         }
         
         .important ul {
@@ -274,7 +274,7 @@
             display: inline-block;
             padding: 4px 10px;
             border-radius: 12px;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             margin-right: 8px;
         }
@@ -290,11 +290,11 @@
         }
         
         footer {
-            background: #f8f9fa;
+            background: #f1ebe2;
             padding: 20px;
             text-align: center;
             border-top: 1px solid #e0e0e0;
-            font-size: 14px;
+            font-size: 15px;
         }
         
         .developer {
@@ -305,23 +305,23 @@
         
         .copyright {
             color: #666;
-            font-size: 13px;
+            font-size: 14px;
             margin-bottom: 15px;
         }
         
         .notice {
-            color: #ff9800;
+            color: #b4491c;
             font-weight: 600;
             margin-bottom: 8px;
         }
         
         .contact {
             color: #555;
-            font-size: 13px;
+            font-size: 14px;
         }
         
         .contact a {
-            color: #667eea;
+            color: #000c6c;
             text-decoration: none;
             font-weight: 600;
         }
@@ -335,6 +335,14 @@
                 width: 100%;
             }
         }
+    
+        body { color: #00003e; }
+        header h1, .step h2, #result-dose strong { font-weight: 700; }
+        .step h2 { font-size: 22px; }
+        select, input, .result-card, .radio-group label { color: #00003e; }
+        select, input[type="number"], input[type="text"], .radio-group label { background: #ffffff; }
+        .radio-group label:has(input:checked) { border-color: #000c6c; font-weight: 700; }
+        @media (max-width: 480px) { body { padding: 6px; } .container { margin: 6px auto; } }
     </style>
 </head>
 <body>
@@ -916,7 +924,7 @@
                             (current.deviation < best.deviation) ? current : best)
                         : null;
                     
-                    tabletOptionsHtml = '<div style="margin-top: 15px; padding: 15px; background: #f8f9ff; border-radius: 8px;">';
+                    tabletOptionsHtml = '<div style="margin-top: 15px; padding: 15px; background: #eeeef8; border-radius: 8px;">';
                     tabletOptionsHtml += '<strong>💊 Available tablet options:</strong><br><br>';
                     
                     // Function to render one option
@@ -1096,7 +1104,7 @@ if (!hasAcceptableOption && (bestLower || bestHigher)) {
                     
                     od.management.forEach(item => {
                         if (item.timing) {
-                            html += `<h4 style="color: #667eea; margin-top: 20px; margin-bottom: 10px;">${item.timing}:</h4>`;
+                            html += `<h4 style="color: #000c6c; margin-top: 20px; margin-bottom: 10px;">${item.timing}:</h4>`;
                             html += '<ul style="margin-left: 20px; margin-bottom: 15px;">';
                             item.actions.forEach(action => {
                                 html += `<li>${action}</li>`;
@@ -1105,7 +1113,7 @@ if (!hasAcceptableOption && (bestLower || bestHigher)) {
                         }
                         
                         if (item.antidote) {
-                            html += `<h4 style="color: #667eea; margin-top: 20px; margin-bottom: 10px;">${item.antidote}:</h4>`;
+                            html += `<h4 style="color: #000c6c; margin-top: 20px; margin-bottom: 10px;">${item.antidote}:</h4>`;
                             html += '<ul style="margin-left: 20px;">';
                             item.dosing.forEach(dose => {
                                 html += `<li>${dose}</li>`;
@@ -1124,7 +1132,7 @@ if (!hasAcceptableOption && (bestLower || bestHigher)) {
                                 html += '</ul>';
                             }
                             
-                            html += `<p style="margin-top: 10px; font-size: 12px; color: #667eea;"><em>Source: ${item.source}</em></p>`;
+                            html += `<p style="margin-top: 10px; font-size: 12px; color: #000c6c;"><em>Source: ${item.source}</em></p>`;
                         }
                     });
                 }
