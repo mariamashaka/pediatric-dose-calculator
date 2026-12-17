@@ -14,22 +14,37 @@
 </header>
 <div class="content">
  <h2 id="t-drug"></h2>
- <div id="druglist"></div>
+ <label class="l" for="q" id="t-q"></label>
+ <input type="text" id="q" autocomplete="off" autocapitalize="off" spellcheck="false">
+ <div id="druglist" style="margin-top:10px"></div>
+ <label class="l" for="sel" id="t-sel" style="margin-top:18px"></label>
+ <select id="sel"></select>
  <div class="note" id="drugnote"></div>
 </div>
 </div>
 <script>
-const T={en:{title:'Pediatric Drug Calculator',drug:'Choose a drug',soon:'in preparation',note:'Each drug is added only after it is checked against the guidelines.'},
- sw:{title:'Kikokotoo cha Dozi za Watoto',drug:'Chagua dawa',soon:'inaandaliwa',note:'Kila dawa huongezwa baada ya kuhakikiwa kwa miongozo.'}};
+const T={en:{title:'Pediatric Drug Calculator',drug:'Choose a drug',q:'Type the drug name',sel:'Or choose from the list (A–Z)',pick:'— choose —',none:'No drug found',soon:'in preparation',note:'Each drug is added only after it is checked against the guidelines.'},
+ sw:{title:'Kikokotoo cha Dozi za Watoto',drug:'Chagua dawa',q:'Andika jina la dawa',sel:'Au chagua kwenye orodha (A–Z)',pick:'— chagua —',none:'Dawa haijapatikana',soon:'inaandaliwa',note:'Kila dawa huongezwa baada ya kuhakikiwa kwa miongozo.'}};
 let L='en';try{L=localStorage.getItem('lang')==='sw'?'sw':'en'}catch(e){}
 let drugs=[];
 const $=id=>document.getElementById(id);
 function render(){
  const t=T[L];document.documentElement.lang=L;
  $('t-title').textContent=t.title;$('t-drug').textContent=t.drug;$('drugnote').textContent=t.note;
+ $('t-q').textContent=t.q;$('t-sel').textContent=t.sel;
  $('l-en').classList.toggle('on',L==='en');$('l-sw').classList.toggle('on',L==='sw');
- const box=$('druglist');box.innerHTML='';
- drugs.forEach(d=>{
+ const sorted=drugs.slice().sort((a,b)=>a.name.localeCompare(b.name));
+ const sel=$('sel');sel.innerHTML='<option value="">'+t.pick+'</option>';
+ sorted.forEach(d=>{const o=document.createElement('option');o.value=d.ready?d.page:'';o.disabled=!d.ready;
+  o.textContent=d.name+(d.ready?'':' ('+t.soon+')');sel.appendChild(o)});
+ list();
+}
+function list(){
+ const t=T[L],q=$('q').value.trim().toLowerCase(),box=$('druglist');box.innerHTML='';
+ if(!q)return;
+ const m=drugs.filter(d=>d.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+ if(!m.length){box.innerHTML='<div class="note">'+t.none+'</div>';return}
+ m.forEach(d=>{
   const el=document.createElement(d.ready?'a':'div');
   el.className='opt'+(d.ready?'':' soon');
   if(d.ready)el.href=d.page;
@@ -37,6 +52,9 @@ function render(){
   box.appendChild(el);
  });
 }
+$('q').oninput=list;
+$('q').onkeydown=e=>{if(e.key==='Enter'){const a=document.querySelector('#druglist a.opt');if(a)location.href=a.href}};
+$('sel').onchange=e=>{if(e.target.value)location.href=e.target.value};
 $('l-en').onclick=()=>{L='en';try{localStorage.setItem('lang','en')}catch(e){}render()};
 $('l-sw').onclick=()=>{L='sw';try{localStorage.setItem('lang','sw')}catch(e){}render()};
 fetch('data/v2/drugs.json').then(r=>r.json()).then(j=>{drugs=j;render()});
