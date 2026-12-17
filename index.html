@@ -27,6 +27,7 @@ label.l{display:block;margin-bottom:6px;font-weight:600;font-size:16px}
 select,input[type=number]{width:100%;padding:12px;font-size:17px;border:2px solid #d9d2c6;border-radius:8px;margin-bottom:16px;background:#fff;color:#00003e}
 select:focus,input:focus{outline:none;border-color:#000c6c}
 .opt{display:block;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:2px solid #d9d2c6;border-radius:8px;background:#fff;font-size:16px;color:#00003e;cursor:pointer}
+.opt.soon{opacity:.55;cursor:default;background:#f3efe8}.opt.soon:hover{border-color:#d9d2c6;background:#f3efe8}
 .opt:hover,.opt.sel{border-color:#000c6c;background:#eeeef8}
 .opt b{display:block}.opt small{color:#5a5a70;display:block}
 .src{display:inline-block;margin:4px 6px 0 0;font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px}
@@ -64,18 +65,25 @@ select:focus,input:focus{outline:none;border-color:#000c6c}
  <div class="lang"><button id="l-en" class="on">EN</button><button id="l-sw">SW</button></div>
  <h1 id="t-title"></h1><div class="subtitle" id="t-sub"></div>
 </header>
-<div class="tabs"><button class="tab on" id="tab-simple"></button><button class="tab" id="tab-det"></button></div>
+<div class="tabs" id="tabs" style="display:none"><button class="tab on" id="tab-simple"></button><button class="tab" id="tab-det"></button></div>
 <div class="content">
 
+<!-- drug choice -->
+<div class="step active" id="sdrug">
+ <h2 id="t-drug"></h2>
+ <div id="druglist"></div>
+ <div class="note" id="drugnote"></div>
+</div>
+
 <!-- shared: child -->
-<div class="step active" id="s1">
+<div class="step" id="s1">
  <h2 id="t-s1"></h2>
  <label class="l" for="w" id="t-w"></label>
  <input type="number" id="w" step="0.1" min="0.5" max="120" inputmode="decimal">
  <label class="l" for="age" id="t-age"></label>
  <select id="age"></select>
  <div id="e1" class="err"></div>
- <div class="btns"><button class="btn p" id="n1"></button></div>
+ <div class="btns"><button class="btn s" id="bdrug"></button><button class="btn p" id="n1"></button></div>
 </div>
 
 <!-- simple: dose -->
@@ -147,7 +155,7 @@ select:focus,input:focus{outline:none;border-color:#000c6c}
 </div></div>
 <script>
 const T={
-en:{title:'Pediatric Drug Calculator',sub:'Azithromycin',simple:'Simple',det:'Detailed',
+en:{title:'Pediatric Drug Calculator',sub:'',drug:'Choose a drug',soon:'in preparation',drugnote:'Each drug is added only after it is checked against the guidelines.',changeDrug:'Drugs',simple:'Simple',det:'Detailed',
  s1:'Child',w:'Weight (kg)',age:'Age',a6w:'Under 6 weeks',a6p:'6 weeks and older',
  next:'Next',back:'Back',s3:'Dose',s4:'Form',s5:'Result',sd:'Dose',di:'What are you treating?',do:'Choose a scheme',
  range:'Usual range',once:'once a day',mgkg:'Dose (mg/kg)',mgkgph:'Enter mg/kg',load:'Higher dose on day 1, then lower',mgkg2:'Dose from day 2 (mg/kg)',
@@ -164,7 +172,7 @@ en:{title:'Pediatric Drug Calculator',sub:'Azithromycin',simple:'Simple',det:'De
  w_hi:'Above the usual 10–20 mg/kg range. Check the dose.',w_max:'Above 500 mg per dose. A maximum of 500 mg is usual; 1 g only in single-dose schemes.',
  legend:'STG 2026 = national STG-NEMLIT 7th edition (main source). STG 2017 = Children and Adolescents (not proofread: check). WHO = Pocket Book. Draft = from outside the project files, to be confirmed.',
  pg:'p.',noPage:'',fixedDose:'fixed dose'},
-sw:{title:'Kikokotoo cha Dozi za Watoto',sub:'Azithromycin',simple:'Rahisi',det:'Kina',
+sw:{title:'Kikokotoo cha Dozi za Watoto',sub:'',drug:'Chagua dawa',soon:'inaandaliwa',drugnote:'Kila dawa huongezwa baada ya kuhakikiwa kwa miongozo.',changeDrug:'Dawa',simple:'Rahisi',det:'Kina',
  s1:'Mtoto',w:'Uzito (kg)',age:'Umri',a6w:'Chini ya wiki 6',a6p:'Wiki 6 na zaidi',
  next:'Endelea',back:'Rudi',s3:'Dozi',s4:'Aina ya dawa',s5:'Matokeo',sd:'Dozi',di:'Unatibu nini?',do:'Chagua mpango',
  range:'Kiwango cha kawaida',once:'mara moja kwa siku',mgkg:'Dozi (mg/kg)',mgkgph:'Weka mg/kg',load:'Dozi kubwa siku ya 1, kisha ndogo',mgkg2:'Dozi kuanzia siku ya 2 (mg/kg)',
@@ -191,7 +199,7 @@ const nm=o=>(o&&(o[L]||o.en))||'';
 function render(){
  document.documentElement.lang=L;
  const set=(id,k)=>{$(id).textContent=t(k)};
- set('t-title','title');set('t-sub','sub');set('tab-simple','simple');set('tab-det','det');
+ set('t-title','title');$('t-sub').textContent=S.drug&&D?D.name[L]:'';set('t-drug','drug');set('drugnote','drugnote');set('bdrug','changeDrug');set('tab-simple','simple');set('tab-det','det');
  set('t-s1','s1');set('t-w','w');set('t-age','age');set('n1','next');
  set('t-sd','sd');set('t-di','di');set('t-do','do');set('t-s3','s3');set('t-s4','s4');set('t-s5','s5');
  set('t-mgkg','mgkg');set('t-load','load');set('t-mgkg2','mgkg2');set('t-days','days');
@@ -212,7 +220,7 @@ function render(){
  if(D){
   const r=D.range;
   $('rangeline').innerHTML=D.name[L]+': <b>10–20 mg/kg</b> '+t('once')+' <span>('+nm(D.dependsOn)+')</span>';
-  fillForms();buildIndications();
+  fillForms();buildIndications();buildDrugs();
   if($('do').classList.contains('active'))buildOptions();
   if($('s3').classList.contains('active'))buildDoseBox(true);
   if($('s5').classList.contains('active'))showResult();
@@ -239,6 +247,16 @@ function setMode(m){
  if(S.weight){S.age=$('age').value;$('pyl').innerHTML=S.age==='6w'?'<div class="warn">'+t('pyl')+'</div>':'';
   if(m==='simple')show('sd');else show('di')}
  else show('s1');
+}
+
+/* ---------- drugs ---------- */
+const OTHER_DRUGS=['Paracetamol (Acetaminophen)','Erythromycin','Cefalexin (Cephalexin)','Cefadroxil','Gentamicin'];
+function buildDrugs(){
+ const box=$('druglist');box.innerHTML='';
+ const a=document.createElement('button');a.className='opt';a.innerHTML='<b>'+D.name[L]+'</b>';
+ a.onclick=()=>{S.drug='azithromycin';$('tabs').style.display='flex';$('t-sub').textContent=D.name[L];setMode('simple');if(!S.weight)show('s1')};
+ box.appendChild(a);
+ OTHER_DRUGS.forEach(n=>{const b=document.createElement('button');b.className='opt soon';b.disabled=true;b.innerHTML='<b>'+n+'</b><small>'+t('soon')+'</small>';box.appendChild(b)});
 }
 
 /* ---------- detailed ---------- */
@@ -375,6 +393,7 @@ $('n3').onclick=()=>{
  }else S.mgkg=[];
  $('e3').textContent='';S.back='s3';fillForms();show('s4');
 };
+$('bdrug').onclick=()=>{S.drug=null;$('tabs').style.display='none';$('t-sub').textContent='';show('sdrug')};
 $('bd').onclick=()=>show('s1');$('bi').onclick=()=>show('s1');
 $('bo').onclick=()=>show('di');$('b3').onclick=()=>show('do');
 $('b4').onclick=()=>show(S.back||'s1');$('b5').onclick=()=>show('s4');
