@@ -9,27 +9,25 @@
 <body data-drug="azithromycin">
 <div class="container">
 <header>
+ <a class="back" id="bdrug" href="../index.html" style="position:absolute;top:14px;left:16px;margin:0"></a>
  <div class="lang"><button id="l-en" class="on">EN</button><button id="l-sw">SW</button></div>
  <h1 id="t-title"></h1><div class="subtitle" id="t-sub"></div>
 </header>
+<div class="content" style="padding-bottom:0">
+ <h2 id="t-s1"></h2>
+ <div class="row">
+  <div><label class="l" for="w" id="t-w"></label><input type="number" id="w" step="0.1" min="0.5" max="120" inputmode="decimal"></div>
+  <div><label class="l" for="age" id="t-age"></label><select id="age"></select></div>
+ </div>
+ <div id="e1" class="err"></div>
+ <div id="pyl"></div>
+</div>
 <div class="tabs" id="tabs"><button class="tab on" id="tab-simple"></button><button class="tab" id="tab-det"></button></div>
 <div class="content">
 
-<!-- shared: child -->
-<div class="step active" id="s1">
- <h2 id="t-s1"></h2>
- <label class="l" for="w" id="t-w"></label>
- <input type="number" id="w" step="0.1" min="0.5" max="120" inputmode="decimal">
- <label class="l" for="age" id="t-age"></label>
- <select id="age"></select>
- <div id="e1" class="err"></div>
- <div class="btns"><a class="btn s" id="bdrug" href="../index.html" style="text-decoration:none;text-align:center;display:block"></a><button class="btn p" id="n1"></button></div>
-</div>
-
 <!-- simple: dose -->
-<div class="step" id="sd">
+<div class="step active" id="sd">
  <h2 id="t-sd"></h2>
- <div id="pyl"></div>
  <div class="rangeline" id="rangeline"></div>
  <label class="l" for="mgkg" id="t-mgkg"></label>
  <input type="number" id="mgkg" step="0.5" min="0.5" inputmode="decimal">
@@ -40,14 +38,13 @@
  <div class="dep" id="onceline"></div>
  <div id="ed" class="err"></div>
  <div class="hint" id="goDet"></div>
- <div class="btns"><button class="btn s" id="bd"></button><button class="btn p" id="nd"></button></div>
+ <div class="btns"><button class="btn p" id="nd"></button></div>
 </div>
 
 <!-- detailed: indication -->
 <div class="step" id="di">
  <h2 id="t-di"></h2>
  <div id="indlist"></div>
- <div class="btns"><button class="btn s" id="bi"></button></div>
 </div>
 
 <!-- detailed: options -->

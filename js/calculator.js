@@ -48,10 +48,10 @@ function render(){
  document.documentElement.lang=L;
  const set=(id,k)=>{$(id).textContent=t(k)};
  set('t-title','title');$('t-sub').textContent=D?D.name[L]:'';set('bdrug','changeDrug');set('tab-simple','simple');set('tab-det','det');
- set('t-s1','s1');set('t-w','w');set('t-age','age');set('n1','next');
+ set('t-s1','s1');set('t-w','w');set('t-age','age');
  set('t-sd','sd');set('t-di','di');set('t-do','do');set('t-s3','s3');set('t-s4','s4');set('t-s5','s5');
  set('t-mgkg','mgkg');set('t-load','load');set('t-mgkg2','mgkg2');set('t-days','days');
- ['bd','bi','bo','b3','b4','b5'].forEach(i=>set(i,'back'));
+ ['bo','b3','b4','b5'].forEach(i=>set(i,'back'));
  set('nd','next');set('n3','next');set('n4','calc');set('again','again');
  set('t-conc','conc');set('t-cmg','cmg');set('t-cml','cml');set('t-tab','tab');set('t-ctab','ctab');
  set('f-susp','susp');set('f-tab','tabl');
@@ -73,7 +73,7 @@ function render(){
   if($('s3').classList.contains('active'))buildDoseBox(true);
   if($('s5').classList.contains('active'))showResult();
  }
- $('pyl').innerHTML=S.age==='6w'?'<div class="warn">'+pyl()+'</div>':'';
+ updatePyl();
 }
 function fillForms(){
  const c=$('conc');const cur=c.value;c.innerHTML='';
@@ -92,9 +92,13 @@ function setMode(m){
  S.mode=m;
  $('tab-simple').classList.toggle('on',m==='simple');$('tab-det').classList.toggle('on',m==='det');
  $('tab-det').classList.remove('glow');
- if(S.weight){S.age=$('age').value;$('pyl').innerHTML=S.age==='6w'?'<div class="warn">'+pyl()+'</div>':'';
-  if(m==='simple')show('sd');else show('di')}
- else show('s1');
+ show(m==='simple'?'sd':'di');
+}
+function updatePyl(){$('pyl').innerHTML=$('age').value==='6w'?'<div class="warn">'+pyl()+'</div>':''}
+function needChild(){
+ const w=parseFloat(($('w').value||'').replace(',','.'));
+ if(!(w>=0.5&&w<=120)){$('e1').textContent=t('w_err');window.scrollTo(0,0);$('w').focus();return false}
+ $('e1').textContent='';S.weight=w;S.age=$('age').value;updatePyl();return true;
 }
 
 /* ---------- detailed ---------- */
@@ -102,7 +106,7 @@ function buildIndications(){
  const box=$('indlist');box.innerHTML='';
  D.indications.forEach(ind=>{
   const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+nm(ind.name)+'</b>';
-  b.onclick=()=>{S.ind=ind;buildOptions();show('do')};box.appendChild(b);
+  b.onclick=()=>{if(!needChild())return;S.ind=ind;buildOptions();show('do')};box.appendChild(b);
  });
 }
 function srcTags(o){
@@ -202,15 +206,10 @@ function showResult(){
 /* ---------- events ---------- */
 $('l-en').onclick=()=>{L='en';try{localStorage.setItem('lang','en')}catch(e){}render()};$('l-sw').onclick=()=>{L='sw';try{localStorage.setItem('lang','sw')}catch(e){}render()};
 $('tab-simple').onclick=()=>setMode('simple');$('tab-det').onclick=()=>setMode('det');
-$('n1').onclick=()=>{
- const w=parseFloat($('w').value.replace(',','.'));
- if(!(w>=0.5&&w<=120)){$('e1').textContent=t('w_err');return}
- $('e1').textContent='';S.weight=w;S.age=$('age').value;
- $('pyl').innerHTML=S.age==='6w'?'<div class="warn">'+pyl()+'</div>':'';
- if(S.mode==='simple')show('sd');else show('di');
-};
+$('age').onchange=updatePyl;$('w').oninput=()=>{$('e1').textContent=''};
 $('load').onchange=()=>{$('mgkg2box').style.display=$('load').checked?'block':'none'};
 $('nd').onclick=()=>{
+ if(!needChild())return;
  const a=parseFloat($('mgkg').value),b=parseFloat($('mgkg2').value),d=parseInt($('days').value)||null;
  const loading=$('load').checked;
  if(!(a>0)||(loading&&!(b>0))){$('ed').textContent=t('n_err');return}
@@ -231,19 +230,19 @@ $('n3').onclick=()=>{
  }else S.mgkg=[];
  $('e3').textContent='';S.back='s3';fillForms();show('s4');
 };
-$('bd').onclick=()=>show('s1');$('bi').onclick=()=>show('s1');
 $('bo').onclick=()=>show('di');$('b3').onclick=()=>show('do');
-$('b4').onclick=()=>show(S.back||'s1');$('b5').onclick=()=>show('s4');
+$('b4').onclick=()=>show(S.back||'sd');$('b5').onclick=()=>show('s4');
 $('f-susp').onclick=()=>{S.form='susp';$('f-susp').classList.add('sel');$('f-tab').classList.remove('sel');$('suspbox').style.display='block';$('tabbox').style.display='none'};
 $('f-tab').onclick=()=>{S.form='tab';$('f-tab').classList.add('sel');$('f-susp').classList.remove('sel');$('suspbox').style.display='none';$('tabbox').style.display='block'};
 $('conc').onchange=()=>{$('custom').style.display=$('conc').value==='custom'?'block':'none'};
 $('tabmg').onchange=()=>{$('customtab').style.display=$('tabmg').value==='custom'?'block':'none'};
 $('n4').onclick=()=>{
+ if(!needChild())return;
  const f=formulation();
  if((f.type==='susp'&&!(f.mg>0&&f.ml>0))||(f.type==='tab'&&!(f.mg>0))){$('e4').textContent=t('c_err');return}
  $('e4').textContent='';showResult();show('s5');
 };
-$('again').onclick=()=>{S.form='susp';$('w').value='';$('mgkg').value='';$('mgkg2').value='';$('days').value='';$('load').checked=false;$('mgkg2box').style.display='none';show('s1')};
+$('again').onclick=()=>{S.form='susp';$('w').value='';$('mgkg').value='';$('mgkg2').value='';$('days').value='';$('load').checked=false;$('mgkg2box').style.display='none';show(S.mode==='simple'?'sd':'di')};
 fetch('../data/v2/'+DRUG+'.json').then(r=>r.json()).then(j=>{D=j;render()}).catch(()=>{$('e1').textContent='Could not load data.'});
 render();
 setTimeout(()=>{if(S.mode==='simple')$('tab-det').classList.add('glow')},1200);
