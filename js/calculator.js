@@ -134,6 +134,7 @@ function buildDoseBox(keep){
  const head=document.createElement('div');head.className='info';
  head.innerHTML='<b>'+nm(S.ind.name)+'</b><br>'+nm(s.label)+'<br>'+srcTags(s);box.appendChild(head);
  if(s.warn){const w=document.createElement('div');w.className='warn';w.textContent=nm(s.warn);box.appendChild(w)}
+ if(s.belowMinWarn){const w=document.createElement('div');w.className='warn';w.textContent=nm(s.belowMinWarn);box.appendChild(w)}
  if(s.bands||s.phases[0].fixedMg){
   const d=document.createElement('div');d.className='hint';
   d.textContent=s.bands?nm(s.note):(s.phases[0].fixedMg+' mg · '+(s.phases[0].days>1?s.phases[0].days+' '+t('days_'):t('single')));
@@ -166,6 +167,10 @@ function calcPhases(scheme,weight,mgkgList){
 function formulation(){return S.F}
 function showResult(){
  const simple=true;
+ if(S.mode==='det'&&S.scheme&&S.scheme.minWeightKg&&S.weight<S.scheme.minWeightKg){
+  $('pwarns').innerHTML='<div class="warn">'+nm(S.scheme.belowMinWarn)+'</div>';$('psum').innerHTML='';$('pout').innerHTML='';
+  $('pctx').innerHTML='<div class="info"><b>'+nm(S.ind.name)+'</b><br>'+nm(S.scheme.label)+'<br>'+srcTags(S.scheme)+'</div>';return;
+ }
  const w=S.weight,f=formulation();
  const ph=calcPhases(S.scheme,w,S.mgkg);
  let html='',warns='',give=[];
@@ -240,6 +245,6 @@ $('n3').onclick=()=>{
  $('e3').textContent='';show('pB');
 };
 $('bo').onclick=()=>show('di');$('b3').onclick=()=>show('do');
-fetch('../data/v2/'+DRUG+'.json?v=8',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
+fetch('../data/v2/'+DRUG+'.json?v=9',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
 render();
 

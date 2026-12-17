@@ -59,7 +59,8 @@
        "page": "212",
        "status": "stg2017"
       }
-     ]
+     ],
+     "q": "Q04"
     },
     {
      "id": "ton_aap",
@@ -79,7 +80,8 @@
        "name": "AAP / US label (not in project files)",
        "status": "draft"
       }
-     ]
+     ],
+     "q": "Q04"
     }
    ]
   },
@@ -112,7 +114,8 @@
        "page": "209",
        "status": "stg2017"
       }
-     ]
+     ],
+     "q": "Q04"
     }
    ]
   },
@@ -228,7 +231,8 @@
        "page": "84-85",
        "status": "stg2017"
       }
-     ]
+     ],
+     "q": "Q07"
     },
     {
      "id": "ty_who",
@@ -251,7 +255,8 @@
        "name": "WHO Pocket Book of Hospital Care for Children",
        "status": "who"
       }
-     ]
+     ],
+     "q": "Q07"
     }
    ]
   },
@@ -284,7 +289,8 @@
        "page": "~92",
        "status": "stg2026"
       }
-     ]
+     ],
+     "q": "Q05"
     },
     {
      "id": "ch_who",
@@ -304,7 +310,8 @@
        "name": "WHO / MSF (not in project files)",
        "status": "draft"
       }
-     ]
+     ],
+     "q": "Q05"
     }
    ]
   },
@@ -334,7 +341,8 @@
        "page": "~340",
        "status": "stg2026"
       }
-     ]
+     ],
+     "q": "Q06"
     },
     {
      "id": "tr_stg17",
@@ -379,7 +387,8 @@
        "page": "156",
        "status": "stg2017"
       }
-     ]
+     ],
+     "q": "Q06"
     }
    ]
   },
@@ -413,7 +422,8 @@
        "name": "WHO Pocket Book of Hospital Care for Children",
        "status": "who"
       }
-     ]
+     ],
+     "q": "Q08"
     },
     {
      "id": "pe_cdc",
@@ -432,7 +442,8 @@
        "name": "CDC / MSF (not in project files)",
        "status": "draft"
       }
-     ]
+     ],
+     "q": "Q08"
     }
    ]
   },
@@ -508,8 +519,8 @@
     {
      "id": "sti_stg",
      "label": {
-      "en": "1 g single dose (given with cefixime 400 mg)",
-      "sw": "1 g dozi moja (pamoja na cefixime 400 mg)"
+      "en": "From 45 kg: 1 g single dose (given with cefixime 400 mg)",
+      "sw": "Kuanzia kg 45: g 1 dozi moja (pamoja na cefixime 400 mg)"
      },
      "phases": [
       {
@@ -528,7 +539,13 @@
        "page": "249",
        "status": "stg2017"
       }
-     ]
+     ],
+     "minWeightKg": 45,
+     "belowMinWarn": {
+      "en": "Under 45 kg: 1 g is an adult dose. For children see the weight-based scheme (source being confirmed).",
+      "sw": "Chini ya kg 45: g 1 ni dozi ya mtu mzima. Kwa watoto angalia mpango kulingana na uzito (chanzo kinathibitishwa)."
+     },
+     "q": "Q03"
     }
    ]
   }
@@ -628,5 +645,62 @@
    "en": "Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis (CDC; Eberly 2015; AAP Red Book, draft). Use with caution and watch for vomiting after feeds. For neonates use the dose in the neonatal STG (azithromycin entry, p.243); these schemes are not for neonates.",
    "sw": "Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis (CDC; Eberly 2015; AAP Red Book, rasimu). Tumia kwa tahadhari na angalia kutapika baada ya kunyonya. Kwa watoto wachanga tumia dozi ya mwongozo wa watoto wachanga (azithromycin, uk.243); mipango hii si ya watoto wachanga."
   }
- }
+ },
+ "openQuestions": [
+  {
+   "id": "Q01",
+   "where": "warnings.young; neonatal STG p.243",
+   "q": "Neonatal STG has an AZITHROMYCIN entry (heading only, text lost in extraction). Need photo of the page; then add neonatal dose with source and page."
+  },
+  {
+   "id": "Q02",
+   "where": "warnings.young",
+   "q": "Pyloric stenosis note for under 6 weeks was rewritten (CDC, Eberly 2015, AAP Red Book draft). Maria to confirm the final wording or remove."
+  },
+  {
+   "id": "Q03",
+   "where": "sti_stg",
+   "q": "STI in children under 45 kg: weight-based azithromycin dose has no source yet (CDC uses erythromycin or ceftriaxone for under 45 kg). Ask Maria what she gives and from where; check WHO STI guideline and STG 2017 STI section."
+  },
+  {
+   "id": "Q04",
+   "where": "ton_stg17, ton_aap, aom_stg17",
+   "q": "Pharyngitis/otitis: keep STG 2017 10 mg/kg x3 d, or use 12 mg/kg x5 d (AAP, penicillin allergy)? STG 2026 gives amoxicillin first for children."
+  },
+  {
+   "id": "Q05",
+   "where": "ch_stg26, ch_who",
+   "q": "Cholera in children: STG 2026 fixed 250 mg x7 d (about 50 mg/kg for a 5 kg child, likely error) vs 20 mg/kg single dose max 1 g (WHO/MSF, draft)."
+  },
+  {
+   "id": "Q06",
+   "where": "tr_stg26, tr_stg17",
+   "q": "Trachoma: 20 mg/kg max 2 g (STG 2026) vs weight table max 1 g (STG 2017); table gives 600 mg and 800 mg which tablets 250/500 cannot measure."
+  },
+  {
+   "id": "Q07",
+   "where": "ty_stg17, ty_who",
+   "q": "Typhoid: 10 vs 20 mg/kg; show one button with a range?"
+  },
+  {
+   "id": "Q08",
+   "where": "pe_who, pe_cdc",
+   "q": "Pertussis under 6 months / under 1 month: CDC says azithromycin 10 mg/kg x5 d is preferred; Tanzanian neonatal STG names erythromycin 15-20 mg/kg q8h. Decide how to present the conflict."
+  },
+  {
+   "id": "Q09",
+   "where": "simple.presets",
+   "q": "Simple buttons cap each dose at 500 mg (250 mg for the 5 mg/kg step). Confirm the cap, especially for the 20 mg/kg x5 d button."
+  },
+  {
+   "id": "Q10",
+   "where": "all sw strings",
+   "q": "Swahili text was written by Claude; Maria to check (kifaduro, vimelea atypical, bottle note, tablet accuracy warning)."
+  },
+  {
+   "id": "Q11",
+   "where": "sources with status draft",
+   "q": "Draft sources (AAP, US label, CDC, MSF, AAP Red Book) are from outside the project files; confirm against the originals."
+  }
+ ]
 }
