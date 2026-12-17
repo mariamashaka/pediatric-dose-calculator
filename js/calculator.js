@@ -275,6 +275,6 @@ $('n4').onclick=()=>{
  $('e4').textContent='';showResult();show('s5');
 };
 $('again').onclick=()=>{S.form='susp';$('dw').value='';show('di')};
-fetch('../data/v2/'+DRUG+'.json').then(r=>r.json()).then(j=>{D=j;render()}).catch(()=>{$('pts').innerHTML='<li>Could not load data.</li>'});
+fetch('../data/v2/'+DRUG+'.json?v=3',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
 render();
 
