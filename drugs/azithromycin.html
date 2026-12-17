@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Azithromycin – Pediatric Drug Calculator</title>
-<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/app.css?v=3">
 </head>
 <body data-drug="azithromycin">
 <div class="container">
@@ -13,41 +13,67 @@
  <div class="lang"><button id="l-en" class="on">EN</button><button id="l-sw">SW</button></div>
  <h1 id="t-title"></h1><div class="subtitle" id="t-sub"></div>
 </header>
-<div class="content" style="padding-bottom:0">
- <h2 id="t-s1"></h2>
- <div class="row">
-  <div><label class="l" for="w" id="t-w"></label><input type="number" id="w" step="0.1" min="0.5" max="120" inputmode="decimal"></div>
-  <div><label class="l" for="age" id="t-age"></label><select id="age"></select></div>
- </div>
- <div id="e1" class="err"></div>
- <div id="pyl"></div>
-</div>
 <div class="tabs" id="tabs"><button class="tab on" id="tab-simple"></button><button class="tab" id="tab-det"></button></div>
 <div class="content">
 
-<!-- simple: dose -->
-<div class="step active" id="sd">
- <h2 id="t-sd"></h2>
- <div class="rangeline" id="rangeline"></div>
- <label class="l" for="mgkg" id="t-mgkg"></label>
- <input type="number" id="mgkg" step="0.5" min="0.5" inputmode="decimal">
- <label class="chk"><input type="checkbox" id="load"><span id="t-load"></span></label>
- <div id="mgkg2box" style="display:none"><label class="l" for="mgkg2" id="t-mgkg2"></label><input type="number" id="mgkg2" step="0.5" min="0.5" inputmode="decimal"></div>
- <label class="l" for="days" id="t-days"></label>
- <input type="number" id="days" step="1" min="1" max="30" inputmode="numeric">
- <div class="dep" id="onceline"></div>
- <div id="ed" class="err"></div>
+<!-- ===== SIMPLE ===== -->
+<div class="step active" id="pA">
+ <ul class="pts" id="pts"></ul>
  <div class="hint" id="goDet"></div>
- <div class="btns"><button class="btn p" id="nd"></button></div>
+ <h2 id="t-pA"></h2>
+ <div id="presets"></div>
 </div>
 
-<!-- detailed: indication -->
+<div class="step" id="pB">
+ <h2 id="t-pB"></h2>
+ <div class="row"><button class="opt" id="pf-susp"></button><button class="opt" id="pf-tab"></button></div>
+ <div class="btns"><button class="btn s" id="bB"></button></div>
+</div>
+
+<div class="step" id="pC">
+ <h2 id="t-pC"></h2>
+ <div id="pstr"></div>
+ <div id="pcust" style="display:none">
+  <div id="pcsusp" class="row"><div><label class="l" id="t-pcmg"></label><input type="number" id="pcmg" step="any" min="1" inputmode="decimal"></div><div><label class="l" id="t-pcml"></label><input type="number" id="pcml" step="any" min="1" value="5" inputmode="decimal"></div></div>
+  <div id="pctabbox"><label class="l" id="t-pctab"></label><input type="number" id="pctab" step="any" min="1" inputmode="decimal"></div>
+  <div id="epc" class="err"></div>
+  <div class="btns"><button class="btn p" id="nC"></button></div>
+ </div>
+ <div class="btns"><button class="btn s" id="bC"></button></div>
+</div>
+
+<div class="step" id="pD">
+ <h2 id="t-pD"></h2>
+ <label class="l" for="pw" id="t-pw"></label>
+ <input type="number" id="pw" step="0.1" min="0.5" max="120" inputmode="decimal">
+ <label class="l" for="page" id="t-page"></label>
+ <select id="page"></select>
+ <div id="epw" class="err"></div>
+ <div id="ppyl"></div>
+ <div class="btns"><button class="btn s" id="bD"></button><button class="btn p" id="nD"></button></div>
+</div>
+
+<div class="step" id="pE">
+ <h2 id="t-pE"></h2>
+ <div id="pwarns"></div>
+ <div id="psum" class="give"></div>
+ <div id="pout"></div>
+ <div class="btns"><button class="btn s" id="bE"></button><button class="btn p" id="pagain"></button></div>
+</div>
+
+<!-- ===== DETAILED ===== -->
 <div class="step" id="di">
+ <h2 id="t-s1"></h2>
+ <div class="row">
+  <div><label class="l" for="dw" id="t-dw"></label><input type="number" id="dw" step="0.1" min="0.5" max="120" inputmode="decimal"></div>
+  <div><label class="l" for="dage" id="t-dage"></label><select id="dage"></select></div>
+ </div>
+ <div id="de1" class="err"></div>
+ <div id="dpyl"></div>
  <h2 id="t-di"></h2>
  <div id="indlist"></div>
 </div>
 
-<!-- detailed: options -->
 <div class="step" id="do">
  <h2 id="t-do"></h2>
  <div class="info" id="indinfo" style="display:none"></div>
@@ -56,7 +82,6 @@
  <div class="btns"><button class="btn s" id="bo"></button></div>
 </div>
 
-<!-- detailed: dose -->
 <div class="step" id="s3">
  <h2 id="t-s3"></h2>
  <div id="dosebox"></div>
@@ -64,7 +89,6 @@
  <div class="btns"><button class="btn s" id="b3"></button><button class="btn p" id="n3"></button></div>
 </div>
 
-<!-- form -->
 <div class="step" id="s4">
  <h2 id="t-s4"></h2>
  <div class="row"><button class="opt sel" id="f-susp"></button><button class="opt" id="f-tab"></button></div>
@@ -80,16 +104,14 @@
  <div class="btns"><button class="btn s" id="b4"></button><button class="btn p" id="n4"></button></div>
 </div>
 
-<!-- result -->
 <div class="step" id="s5">
  <h2 id="t-s5"></h2>
  <div id="warns"></div>
  <div id="out"></div>
- <div class="hint" id="more"></div>
  <div class="btns"><button class="btn s" id="b5"></button><button class="btn p" id="again"></button></div>
 </div>
 
 </div></div>
-<script src="../js/calculator.js"></script>
+<script src="../js/calculator.js?v=3"></script>
 </body>
 </html>

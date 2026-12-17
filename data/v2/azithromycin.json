@@ -1,547 +1,632 @@
 {
-  "drug": "azithromycin",
-  "name": {
-    "en": "Azithromycin",
-    "sw": "Azithromycin"
-  },
-  "dependsOn": {
-    "en": "depends on the pathogen and the condition",
-    "sw": "hutegemea kiini cha ugonjwa (vimelea) na hali ya mgonjwa"
-  },
-  "formulations": {
-    "suspension": [
-      {
-        "mg": 200,
-        "ml": 5,
-        "note": "200 mg/5 ml"
-      }
-    ],
-    "tablet": [
-      {
-        "mg": 250,
-        "split": 0.5,
-        "note": "250 mg"
-      },
-      {
-        "mg": 500,
-        "split": 0.5,
-        "note": "500 mg"
-      }
-    ]
-  },
-  "indications": [
-    {
-      "id": "tonsillitis",
-      "name": {
-        "en": "Pharyngotonsillitis",
-        "sw": "Kuvimba koo na tonsili"
-      },
-      "info": {
-        "en": "STG 2026: children get amoxicillin first; azithromycin is listed for adults only (500 mg x 3 days).",
-        "sw": "STG 2026: watoto wanapewa amoxicillin kwanza; azithromycin imeorodheshwa kwa watu wazima tu (500 mg x siku 3)."
-      },
-      "options": [
-        {
-          "id": "ton_stg17",
-          "label": {
-            "en": "10 mg/kg once daily, 3 days",
-            "sw": "10 mg/kg mara moja kwa siku, siku 3"
-          },
-          "phases": [
-            {
-              "days": 3,
-              "mgkg": 10
-            }
-          ],
-          "sources": [
-            {
-              "name": "STG Children & Adolescents 2017",
-              "page": "212",
-              "status": "stg2017"
-            }
-          ]
-        },
-        {
-          "id": "ton_aap",
-          "label": {
-            "en": "Penicillin allergy: 12 mg/kg once daily, 5 days (max 500 mg)",
-            "sw": "Mzio wa penicillin: 12 mg/kg mara moja kwa siku, siku 5 (kiwango cha juu 500 mg)"
-          },
-          "phases": [
-            {
-              "days": 5,
-              "mgkg": 12,
-              "maxMg": 500
-            }
-          ],
-          "sources": [
-            {
-              "name": "AAP / US label (not in project files)",
-              "status": "draft"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "aom",
-      "name": {
-        "en": "Acute otitis media",
-        "sw": "Maambukizi makali ya sikio la kati"
-      },
-      "info": {
-        "en": "STG 2026: amoxicillin first-line; azithromycin adults only (500 mg x 5 days).",
-        "sw": "STG 2026: amoxicillin kwanza; azithromycin kwa watu wazima tu (500 mg x siku 5)."
-      },
-      "options": [
-        {
-          "id": "aom_stg17",
-          "label": {
-            "en": "10 mg/kg once daily, 3 days",
-            "sw": "10 mg/kg mara moja kwa siku, siku 3"
-          },
-          "phases": [
-            {
-              "days": 3,
-              "mgkg": 10
-            }
-          ],
-          "sources": [
-            {
-              "name": "STG Children & Adolescents 2017",
-              "page": "209",
-              "status": "stg2017"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "adenoid",
-      "name": {
-        "en": "Adenoid hypertrophy (symptoms > 5 days)",
-        "sw": "Adenoidi zilizovimba (dalili zaidi ya siku 5)"
-      },
-      "options": [
-        {
-          "id": "ade_stg17",
-          "label": {
-            "en": "10 mg/kg once daily, 3 days",
-            "sw": "10 mg/kg mara moja kwa siku, siku 3"
-          },
-          "phases": [
-            {
-              "days": 3,
-              "mgkg": 10
-            }
-          ],
-          "sources": [
-            {
-              "name": "STG Children & Adolescents 2017",
-              "page": "210",
-              "status": "stg2017"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "pneumonia",
-      "name": {
-        "en": "Atypical pneumonia (macrolide)",
-        "sw": "Nimonia isiyo ya kawaida (macrolide)"
-      },
-      "options": [
-        {
-          "id": "pn_stg17",
-          "label": {
-            "en": "Above 5 years: 10 mg/kg once daily, 5 days",
-            "sw": "Zaidi ya miaka 5: 10 mg/kg mara moja kwa siku, siku 5"
-          },
-          "phases": [
-            {
-              "days": 5,
-              "mgkg": 10
-            }
-          ],
-          "sources": [
-            {
-              "name": "STG Children & Adolescents 2017",
-              "page": "61",
-              "status": "stg2017"
-            }
-          ]
-        },
-        {
-          "id": "pn_us",
-          "label": {
-            "en": "6 months and older: 10 mg/kg day 1 (max 500), then 5 mg/kg days 2-5 (max 250)",
-            "sw": "Miezi 6 na zaidi: 10 mg/kg siku ya 1 (juu 500), kisha 5 mg/kg siku 2-5 (juu 250)"
-          },
-          "phases": [
-            {
-              "days": 1,
-              "mgkg": 10,
-              "maxMg": 500
-            },
-            {
-              "days": 4,
-              "mgkg": 5,
-              "maxMg": 250
-            }
-          ],
-          "sources": [
-            {
-              "name": "US label (not in project files)",
-              "status": "draft"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "typhoid",
-      "name": {
-        "en": "Typhoid fever",
-        "sw": "Homa ya matumbo"
-      },
-      "info": {
-        "en": "STG 2026 gives only the adult dose (500 mg x 7 days). Children: the two sources differ.",
-        "sw": "STG 2026 inataja dozi ya watu wazima tu (500 mg x siku 7). Watoto: vyanzo viwili havilingani."
-      },
-      "options": [
-        {
-          "id": "ty_stg17",
-          "label": {
-            "en": "10 mg/kg once daily, 7 days",
-            "sw": "10 mg/kg mara moja kwa siku, siku 7"
-          },
-          "phases": [
-            {
-              "days": 7,
-              "mgkg": 10
-            }
-          ],
-          "sources": [
-            {
-              "name": "STG Children & Adolescents 2017",
-              "page": "84-85",
-              "status": "stg2017"
-            }
-          ]
-        },
-        {
-          "id": "ty_who",
-          "label": {
-            "en": "20 mg/kg once daily, 5-7 days (drug-resistant typhoid, second line)",
-            "sw": "20 mg/kg mara moja kwa siku, siku 5-7 (typhoid sugu, chaguo la pili)"
-          },
-          "phases": [
-            {
-              "days": 7,
-              "mgkg": 20
-            }
-          ],
-          "note": {
-            "en": "WHO says 5-7 days; 7 days shown, set days as needed.",
-            "sw": "WHO: siku 5-7; hapa siku 7."
-          },
-          "sources": [
-            {
-              "name": "WHO Pocket Book of Hospital Care for Children",
-              "status": "who"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "cholera",
-      "name": {
-        "en": "Cholera",
-        "sw": "Kipindupindu"
-      },
-      "options": [
-        {
-          "id": "ch_stg26",
-          "label": {
-            "en": "STG 2026: 250 mg once daily, 7 days (fixed dose)",
-            "sw": "STG 2026: 250 mg mara moja kwa siku, siku 7 (dozi maalum)"
-          },
-          "phases": [
-            {
-              "days": 7,
-              "fixedMg": 250
-            }
-          ],
-          "warn": {
-            "en": "Fixed dose for any child's weight: for a 5 kg child this is about 50 mg/kg. Check the weight.",
-            "sw": "Dozi maalum bila kujali uzito: kwa mtoto wa kg 5 ni takriban 50 mg/kg. Angalia uzito."
-          },
-          "sources": [
-            {
-              "name": "STG-NEMLIT 7th edition 2026",
-              "page": "~92",
-              "status": "stg2026"
-            }
-          ]
-        },
-        {
-          "id": "ch_who",
-          "label": {
-            "en": "20 mg/kg single dose (max 1 g)",
-            "sw": "20 mg/kg dozi moja (juu 1 g)"
-          },
-          "phases": [
-            {
-              "days": 1,
-              "mgkg": 20,
-              "maxMg": 1000
-            }
-          ],
-          "sources": [
-            {
-              "name": "WHO / MSF (not in project files)",
-              "status": "draft"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "trachoma",
-      "name": {
-        "en": "Trachoma",
-        "sw": "Trakoma"
-      },
-      "options": [
-        {
-          "id": "tr_stg26",
-          "label": {
-            "en": "20 mg/kg single dose (max 2 g)",
-            "sw": "20 mg/kg dozi moja (juu 2 g)"
-          },
-          "phases": [
-            {
-              "days": 1,
-              "mgkg": 20,
-              "maxMg": 2000
-            }
-          ],
-          "sources": [
-            {
-              "name": "STG-NEMLIT 7th edition 2026",
-              "page": "~340",
-              "status": "stg2026"
-            }
-          ]
-        },
-        {
-          "id": "tr_stg17",
-          "label": {
-            "en": "Single dose by weight (max 1 g)",
-            "sw": "Dozi moja kulingana na uzito (juu 1 g)"
-          },
-          "bands": [
-            {
-              "upTo": 14.99,
-              "mgkg": 20
-            },
-            {
-              "upTo": 25.99,
-              "mg": 400
-            },
-            {
-              "upTo": 35.99,
-              "mg": 600
-            },
-            {
-              "upTo": 45.99,
-              "mg": 800
-            },
-            {
-              "upTo": 999,
-              "mg": 1000
-            }
-          ],
-          "phases": [
-            {
-              "days": 1
-            }
-          ],
-          "note": {
-            "en": "<15 kg: 20 mg/kg; 15-25 kg: 400 mg; 26-35: 600 mg; 36-45: 800 mg; >45: 1 g.",
-            "sw": "<kg 15: 20 mg/kg; kg 15-25: 400 mg; 26-35: 600 mg; 36-45: 800 mg; >45: 1 g."
-          },
-          "sources": [
-            {
-              "name": "STG Children & Adolescents 2017 (Table 14.1)",
-              "page": "156",
-              "status": "stg2017"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "pertussis",
-      "name": {
-        "en": "Pertussis",
-        "sw": "Kifaduro"
-      },
-      "options": [
-        {
-          "id": "pe_who",
-          "label": {
-            "en": "10 mg/kg day 1 (max 500), then 5 mg/kg days 2-5 (max 250)",
-            "sw": "10 mg/kg siku ya 1 (juu 500), kisha 5 mg/kg siku 2-5 (juu 250)"
-          },
-          "phases": [
-            {
-              "days": 1,
-              "mgkg": 10,
-              "maxMg": 500
-            },
-            {
-              "days": 4,
-              "mgkg": 5,
-              "maxMg": 250
-            }
-          ],
-          "sources": [
-            {
-              "name": "WHO Pocket Book of Hospital Care for Children",
-              "status": "who"
-            }
-          ]
-        },
-        {
-          "id": "pe_cdc",
-          "label": {
-            "en": "Under 6 months: 10 mg/kg once daily, 5 days",
-            "sw": "Chini ya miezi 6: 10 mg/kg mara moja kwa siku, siku 5"
-          },
-          "phases": [
-            {
-              "days": 5,
-              "mgkg": 10
-            }
-          ],
-          "sources": [
-            {
-              "name": "CDC / MSF (not in project files)",
-              "status": "draft"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "acs",
-      "name": {
-        "en": "Acute chest syndrome (sickle cell), above 5 years",
-        "sw": "Acute chest syndrome (sickle cell), zaidi ya miaka 5"
-      },
-      "options": [
-        {
-          "id": "acs_stg17",
-          "label": {
-            "en": "10 mg/kg once daily, added to IV antibiotics",
-            "sw": "10 mg/kg mara moja kwa siku, pamoja na antibiotiki za mshipa"
-          },
-          "phases": [
-            {
-              "days": null,
-              "mgkg": 10
-            }
-          ],
-          "note": {
-            "en": "STG gives no duration.",
-            "sw": "STG haitaji muda."
-          },
-          "sources": [
-            {
-              "name": "STG Children & Adolescents 2017",
-              "page": "117",
-              "status": "stg2017"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "measles",
-      "name": {
-        "en": "Measles: severe mouth ulcers",
-        "sw": "Surua: vidonda vikali vya mdomo"
-      },
-      "options": [
-        {
-          "id": "me_stg17",
-          "label": {
-            "en": "10 mg/kg once daily, 3 days",
-            "sw": "10 mg/kg mara moja kwa siku, siku 3"
-          },
-          "phases": [
-            {
-              "days": 3,
-              "mgkg": 10
-            }
-          ],
-          "sources": [
-            {
-              "name": "STG Children & Adolescents 2017",
-              "page": "279",
-              "status": "stg2017"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sti",
-      "name": {
-        "en": "Gonorrhoea / chlamydia (STI), adolescents",
-        "sw": "Kisonono / klamidia (magonjwa ya zinaa), vijana"
-      },
-      "options": [
-        {
-          "id": "sti_stg",
-          "label": {
-            "en": "1 g single dose (given with cefixime 400 mg)",
-            "sw": "1 g dozi moja (pamoja na cefixime 400 mg)"
-          },
-          "phases": [
-            {
-              "days": 1,
-              "fixedMg": 1000
-            }
-          ],
-          "sources": [
-            {
-              "name": "STG-NEMLIT 7th edition 2026",
-              "page": "~294",
-              "status": "stg2026"
-            },
-            {
-              "name": "STG Children & Adolescents 2017",
-              "page": "249",
-              "status": "stg2017"
-            }
-          ]
-        }
-      ]
-    }
+ "drug": "azithromycin",
+ "name": {
+  "en": "Azithromycin",
+  "sw": "Azithromycin"
+ },
+ "dependsOn": {
+  "en": "depends on the pathogen and the condition",
+  "sw": "hutegemea kiini cha ugonjwa (vimelea) na hali ya mgonjwa"
+ },
+ "formulations": {
+  "suspension": [
+   {
+    "mg": 200,
+    "ml": 5,
+    "note": "200 mg/5 ml"
+   }
   ],
-  "simple": {
-    "low": 10,
-    "high": 20,
-    "maxUsualMg": 500
-  },
-  "warnings": {
-    "young": {
-      "en": "Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis. Use only if needed; there is no azithromycin scheme in the neonatal STG.",
-      "sw": "Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis. Tumia ikibidi tu; mwongozo wa watoto wachanga hauna mpango wa azithromycin."
+  "tablet": [
+   {
+    "mg": 250,
+    "split": 0.5,
+    "note": "250 mg"
+   },
+   {
+    "mg": 500,
+    "split": 0.5,
+    "note": "500 mg"
+   }
+  ]
+ },
+ "indications": [
+  {
+   "id": "tonsillitis",
+   "name": {
+    "en": "Pharyngotonsillitis",
+    "sw": "Kuvimba koo na tonsili"
+   },
+   "info": {
+    "en": "STG 2026: children get amoxicillin first; azithromycin is listed for adults only (500 mg x 3 days).",
+    "sw": "STG 2026: watoto wanapewa amoxicillin kwanza; azithromycin imeorodheshwa kwa watu wazima tu (500 mg x siku 3)."
+   },
+   "options": [
+    {
+     "id": "ton_stg17",
+     "label": {
+      "en": "10 mg/kg once daily, 3 days",
+      "sw": "10 mg/kg mara moja kwa siku, siku 3"
+     },
+     "phases": [
+      {
+       "days": 3,
+       "mgkg": 10
+      }
+     ],
+     "sources": [
+      {
+       "name": "STG Children & Adolescents 2017",
+       "page": "212",
+       "status": "stg2017"
+      }
+     ]
+    },
+    {
+     "id": "ton_aap",
+     "label": {
+      "en": "Penicillin allergy: 12 mg/kg once daily, 5 days (max 500 mg)",
+      "sw": "Mzio wa penicillin: 12 mg/kg mara moja kwa siku, siku 5 (kiwango cha juu 500 mg)"
+     },
+     "phases": [
+      {
+       "days": 5,
+       "mgkg": 12,
+       "maxMg": 500
+      }
+     ],
+     "sources": [
+      {
+       "name": "AAP / US label (not in project files)",
+       "status": "draft"
+      }
+     ]
     }
+   ]
+  },
+  {
+   "id": "aom",
+   "name": {
+    "en": "Acute otitis media",
+    "sw": "Maambukizi makali ya sikio la kati"
+   },
+   "info": {
+    "en": "STG 2026: amoxicillin first-line; azithromycin adults only (500 mg x 5 days).",
+    "sw": "STG 2026: amoxicillin kwanza; azithromycin kwa watu wazima tu (500 mg x siku 5)."
+   },
+   "options": [
+    {
+     "id": "aom_stg17",
+     "label": {
+      "en": "10 mg/kg once daily, 3 days",
+      "sw": "10 mg/kg mara moja kwa siku, siku 3"
+     },
+     "phases": [
+      {
+       "days": 3,
+       "mgkg": 10
+      }
+     ],
+     "sources": [
+      {
+       "name": "STG Children & Adolescents 2017",
+       "page": "209",
+       "status": "stg2017"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adenoid",
+   "name": {
+    "en": "Adenoid hypertrophy (symptoms > 5 days)",
+    "sw": "Adenoidi zilizovimba (dalili zaidi ya siku 5)"
+   },
+   "options": [
+    {
+     "id": "ade_stg17",
+     "label": {
+      "en": "10 mg/kg once daily, 3 days",
+      "sw": "10 mg/kg mara moja kwa siku, siku 3"
+     },
+     "phases": [
+      {
+       "days": 3,
+       "mgkg": 10
+      }
+     ],
+     "sources": [
+      {
+       "name": "STG Children & Adolescents 2017",
+       "page": "210",
+       "status": "stg2017"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pneumonia",
+   "name": {
+    "en": "Atypical pneumonia (macrolide)",
+    "sw": "Nimonia isiyo ya kawaida (macrolide)"
+   },
+   "options": [
+    {
+     "id": "pn_stg17",
+     "label": {
+      "en": "Above 5 years: 10 mg/kg once daily, 5 days",
+      "sw": "Zaidi ya miaka 5: 10 mg/kg mara moja kwa siku, siku 5"
+     },
+     "phases": [
+      {
+       "days": 5,
+       "mgkg": 10
+      }
+     ],
+     "sources": [
+      {
+       "name": "STG Children & Adolescents 2017",
+       "page": "61",
+       "status": "stg2017"
+      }
+     ]
+    },
+    {
+     "id": "pn_us",
+     "label": {
+      "en": "6 months and older: 10 mg/kg day 1 (max 500), then 5 mg/kg days 2-5 (max 250)",
+      "sw": "Miezi 6 na zaidi: 10 mg/kg siku ya 1 (juu 500), kisha 5 mg/kg siku 2-5 (juu 250)"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "mgkg": 10,
+       "maxMg": 500
+      },
+      {
+       "days": 4,
+       "mgkg": 5,
+       "maxMg": 250
+      }
+     ],
+     "sources": [
+      {
+       "name": "US label (not in project files)",
+       "status": "draft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "typhoid",
+   "name": {
+    "en": "Typhoid fever",
+    "sw": "Homa ya matumbo"
+   },
+   "info": {
+    "en": "STG 2026 gives only the adult dose (500 mg x 7 days). Children: the two sources differ.",
+    "sw": "STG 2026 inataja dozi ya watu wazima tu (500 mg x siku 7). Watoto: vyanzo viwili havilingani."
+   },
+   "options": [
+    {
+     "id": "ty_stg17",
+     "label": {
+      "en": "10 mg/kg once daily, 7 days",
+      "sw": "10 mg/kg mara moja kwa siku, siku 7"
+     },
+     "phases": [
+      {
+       "days": 7,
+       "mgkg": 10
+      }
+     ],
+     "sources": [
+      {
+       "name": "STG Children & Adolescents 2017",
+       "page": "84-85",
+       "status": "stg2017"
+      }
+     ]
+    },
+    {
+     "id": "ty_who",
+     "label": {
+      "en": "20 mg/kg once daily, 5-7 days (drug-resistant typhoid, second line)",
+      "sw": "20 mg/kg mara moja kwa siku, siku 5-7 (typhoid sugu, chaguo la pili)"
+     },
+     "phases": [
+      {
+       "days": 7,
+       "mgkg": 20
+      }
+     ],
+     "note": {
+      "en": "WHO says 5-7 days; 7 days shown, set days as needed.",
+      "sw": "WHO: siku 5-7; hapa siku 7."
+     },
+     "sources": [
+      {
+       "name": "WHO Pocket Book of Hospital Care for Children",
+       "status": "who"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cholera",
+   "name": {
+    "en": "Cholera",
+    "sw": "Kipindupindu"
+   },
+   "options": [
+    {
+     "id": "ch_stg26",
+     "label": {
+      "en": "STG 2026: 250 mg once daily, 7 days (fixed dose)",
+      "sw": "STG 2026: 250 mg mara moja kwa siku, siku 7 (dozi maalum)"
+     },
+     "phases": [
+      {
+       "days": 7,
+       "fixedMg": 250
+      }
+     ],
+     "warn": {
+      "en": "Fixed dose for any child's weight: for a 5 kg child this is about 50 mg/kg. Check the weight.",
+      "sw": "Dozi maalum bila kujali uzito: kwa mtoto wa kg 5 ni takriban 50 mg/kg. Angalia uzito."
+     },
+     "sources": [
+      {
+       "name": "STG-NEMLIT 7th edition 2026",
+       "page": "~92",
+       "status": "stg2026"
+      }
+     ]
+    },
+    {
+     "id": "ch_who",
+     "label": {
+      "en": "20 mg/kg single dose (max 1 g)",
+      "sw": "20 mg/kg dozi moja (juu 1 g)"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "mgkg": 20,
+       "maxMg": 1000
+      }
+     ],
+     "sources": [
+      {
+       "name": "WHO / MSF (not in project files)",
+       "status": "draft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trachoma",
+   "name": {
+    "en": "Trachoma",
+    "sw": "Trakoma"
+   },
+   "options": [
+    {
+     "id": "tr_stg26",
+     "label": {
+      "en": "20 mg/kg single dose (max 2 g)",
+      "sw": "20 mg/kg dozi moja (juu 2 g)"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "mgkg": 20,
+       "maxMg": 2000
+      }
+     ],
+     "sources": [
+      {
+       "name": "STG-NEMLIT 7th edition 2026",
+       "page": "~340",
+       "status": "stg2026"
+      }
+     ]
+    },
+    {
+     "id": "tr_stg17",
+     "label": {
+      "en": "Single dose by weight (max 1 g)",
+      "sw": "Dozi moja kulingana na uzito (juu 1 g)"
+     },
+     "bands": [
+      {
+       "upTo": 14.99,
+       "mgkg": 20
+      },
+      {
+       "upTo": 25.99,
+       "mg": 400
+      },
+      {
+       "upTo": 35.99,
+       "mg": 600
+      },
+      {
+       "upTo": 45.99,
+       "mg": 800
+      },
+      {
+       "upTo": 999,
+       "mg": 1000
+      }
+     ],
+     "phases": [
+      {
+       "days": 1
+      }
+     ],
+     "note": {
+      "en": "<15 kg: 20 mg/kg; 15-25 kg: 400 mg; 26-35: 600 mg; 36-45: 800 mg; >45: 1 g.",
+      "sw": "<kg 15: 20 mg/kg; kg 15-25: 400 mg; 26-35: 600 mg; 36-45: 800 mg; >45: 1 g."
+     },
+     "sources": [
+      {
+       "name": "STG Children & Adolescents 2017 (Table 14.1)",
+       "page": "156",
+       "status": "stg2017"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pertussis",
+   "name": {
+    "en": "Pertussis",
+    "sw": "Kifaduro"
+   },
+   "options": [
+    {
+     "id": "pe_who",
+     "label": {
+      "en": "10 mg/kg day 1 (max 500), then 5 mg/kg days 2-5 (max 250)",
+      "sw": "10 mg/kg siku ya 1 (juu 500), kisha 5 mg/kg siku 2-5 (juu 250)"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "mgkg": 10,
+       "maxMg": 500
+      },
+      {
+       "days": 4,
+       "mgkg": 5,
+       "maxMg": 250
+      }
+     ],
+     "sources": [
+      {
+       "name": "WHO Pocket Book of Hospital Care for Children",
+       "status": "who"
+      }
+     ]
+    },
+    {
+     "id": "pe_cdc",
+     "label": {
+      "en": "Under 6 months: 10 mg/kg once daily, 5 days",
+      "sw": "Chini ya miezi 6: 10 mg/kg mara moja kwa siku, siku 5"
+     },
+     "phases": [
+      {
+       "days": 5,
+       "mgkg": 10
+      }
+     ],
+     "sources": [
+      {
+       "name": "CDC / MSF (not in project files)",
+       "status": "draft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acs",
+   "name": {
+    "en": "Acute chest syndrome (sickle cell), above 5 years",
+    "sw": "Acute chest syndrome (sickle cell), zaidi ya miaka 5"
+   },
+   "options": [
+    {
+     "id": "acs_stg17",
+     "label": {
+      "en": "10 mg/kg once daily, added to IV antibiotics",
+      "sw": "10 mg/kg mara moja kwa siku, pamoja na antibiotiki za mshipa"
+     },
+     "phases": [
+      {
+       "days": null,
+       "mgkg": 10
+      }
+     ],
+     "note": {
+      "en": "STG gives no duration.",
+      "sw": "STG haitaji muda."
+     },
+     "sources": [
+      {
+       "name": "STG Children & Adolescents 2017",
+       "page": "117",
+       "status": "stg2017"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measles",
+   "name": {
+    "en": "Measles: severe mouth ulcers",
+    "sw": "Surua: vidonda vikali vya mdomo"
+   },
+   "options": [
+    {
+     "id": "me_stg17",
+     "label": {
+      "en": "10 mg/kg once daily, 3 days",
+      "sw": "10 mg/kg mara moja kwa siku, siku 3"
+     },
+     "phases": [
+      {
+       "days": 3,
+       "mgkg": 10
+      }
+     ],
+     "sources": [
+      {
+       "name": "STG Children & Adolescents 2017",
+       "page": "279",
+       "status": "stg2017"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sti",
+   "name": {
+    "en": "Gonorrhoea / chlamydia (STI), adolescents",
+    "sw": "Kisonono / klamidia (magonjwa ya zinaa), vijana"
+   },
+   "options": [
+    {
+     "id": "sti_stg",
+     "label": {
+      "en": "1 g single dose (given with cefixime 400 mg)",
+      "sw": "1 g dozi moja (pamoja na cefixime 400 mg)"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "fixedMg": 1000
+      }
+     ],
+     "sources": [
+      {
+       "name": "STG-NEMLIT 7th edition 2026",
+       "page": "~294",
+       "status": "stg2026"
+      },
+      {
+       "name": "STG Children & Adolescents 2017",
+       "page": "249",
+       "status": "stg2017"
+      }
+     ]
+    }
+   ]
   }
+ ],
+ "simple": {
+  "low": 10,
+  "high": 20,
+  "maxUsualMg": 500,
+  "points": [
+   {
+    "en": "Azithromycin is given <b>once a day</b>, always.",
+    "sw": "Azithromycin hutolewa <b>mara moja kwa siku</b>, kila mara."
+   },
+   {
+    "en": "Dose: <b>10 to 20 mg/kg</b> once a day, usually for <b>3 to 7 days</b>.",
+    "sw": "Dozi: <b>10 hadi 20 mg/kg</b> mara moja kwa siku, kwa kawaida kwa <b>siku 3 hadi 7</b>."
+   },
+   {
+    "en": "The dose depends on what we are treating (the organism). See the <b>Detailed</b> tab.",
+    "sw": "Dozi hutegemea tunachotibu (vimelea). Tazama kichupo cha <b>Kina</b>."
+   },
+   {
+    "en": "The most typical dose: <b>12 mg/kg once a day for 5 days</b>.",
+    "sw": "Dozi ya kawaida zaidi: <b>12 mg/kg mara moja kwa siku kwa siku 5</b>."
+   },
+   {
+    "en": "Whooping cough and atypical organisms (Mycoplasma, Chlamydia): <b>10 mg/kg on day 1, then 5 mg/kg a day for the next 4 days</b>.",
+    "sw": "Kifaduro na vimelea atypical (Mycoplasma, Chlamydia): <b>10 mg/kg siku ya 1, kisha 5 mg/kg kwa siku kwa siku 4 zinazofuata</b>."
+   }
+  ],
+  "presets": [
+   {
+    "id": "p12",
+    "label": {
+     "en": "12 mg/kg once a day, 5 days",
+     "sw": "12 mg/kg mara moja kwa siku, siku 5"
+    },
+    "phases": [
+     {
+      "days": 5,
+      "mgkg": 12,
+      "maxMg": 500
+     }
+    ]
+   },
+   {
+    "id": "p10",
+    "label": {
+     "en": "10 mg/kg once a day, 5 days",
+     "sw": "10 mg/kg mara moja kwa siku, siku 5"
+    },
+    "phases": [
+     {
+      "days": 5,
+      "mgkg": 10,
+      "maxMg": 500
+     }
+    ]
+   },
+   {
+    "id": "p20",
+    "label": {
+     "en": "20 mg/kg once a day, 5 days",
+     "sw": "20 mg/kg mara moja kwa siku, siku 5"
+    },
+    "phases": [
+     {
+      "days": 5,
+      "mgkg": 20,
+      "maxMg": 500
+     }
+    ]
+   },
+   {
+    "id": "p105",
+    "label": {
+     "en": "10 mg/kg day 1, then 5 mg/kg for 4 days",
+     "sw": "10 mg/kg siku ya 1, kisha 5 mg/kg kwa siku 4"
+    },
+    "phases": [
+     {
+      "days": 1,
+      "mgkg": 10,
+      "maxMg": 500
+     },
+     {
+      "days": 4,
+      "mgkg": 5,
+      "maxMg": 250
+     }
+    ]
+   }
+  ]
+ },
+ "warnings": {
+  "young": {
+   "en": "Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis. Use only if needed; there is no azithromycin scheme in the neonatal STG.",
+   "sw": "Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis. Tumia ikibidi tu; mwongozo wa watoto wachanga hauna mpango wa azithromycin."
+  }
+ }
 }
