@@ -89,6 +89,7 @@ select:focus,input:focus{outline:none;border-color:#000c6c}
  <div id="tabbox" style="display:none">
   <label class="l" for="tabmg" id="t-tab"></label>
   <select id="tabmg"></select>
+  <div id="customtab" style="display:none"><label class="l" id="t-ctab"></label><input type="number" id="ctab" step="any" min="1"></div>
  </div>
  <div id="e4" class="err"></div>
  <div class="btns"><button class="btn s" data-back="s3" id="b4"></button><button class="btn p" id="n4"></button></div>
@@ -106,7 +107,7 @@ select:focus,input:focus{outline:none;border-color:#000c6c}
 const T={
 en:{title:'Pediatric Drug Calculator',sub:'Azithromycin · simple mode',s1:'Child',w:'Weight (kg)',age:'Age',
  next:'Next',back:'Back',s2:'What are you treating?',s3:'Dose',s4:'Form',s5:'Result',
- conc:'Syrup concentration',custom:'Custom…',cmg:'mg',cml:'in ml',tab:'Tablet strength',susp:'Syrup',tabl:'Tablets',
+ conc:'Syrup concentration',custom:'Custom…',cmg:'mg',cml:'in ml',tab:'Tablet strength',ctab:'Tablet strength, mg',susp:'Syrup',tabl:'Tablets',
  calc:'Calculate',again:'New calculation',ml:'ml',mg:'mg',days:'days',day:'day',
  dose:'Dose (mg/kg)',once:'once a day',dayLbl:'Day',
  w_err:'Enter weight between 0.5 and 120 kg.',n_err:'Enter a dose.',c_err:'Enter syrup strength and volume.',
@@ -118,7 +119,7 @@ en:{title:'Pediatric Drug Calculator',sub:'Azithromycin · simple mode',s1:'Chil
  noConc:'Syrup is not possible for this dose'},
 sw:{title:'Kikokotoo cha Dozi za Watoto',sub:'Azithromycin · hali rahisi',s1:'Mtoto',w:'Uzito (kg)',age:'Umri',
  next:'Endelea',back:'Rudi',s2:'Unatibu nini?',s3:'Dozi',s4:'Aina ya dawa',s5:'Matokeo',
- conc:'Nguvu ya sirapu',custom:'Nyingine…',cmg:'mg',cml:'katika ml',tab:'Nguvu ya kidonge',susp:'Sirapu',tabl:'Vidonge',
+ conc:'Nguvu ya sirapu',custom:'Nyingine…',cmg:'mg',cml:'katika ml',tab:'Nguvu ya kidonge',ctab:'Nguvu ya kidonge, mg',susp:'Sirapu',tabl:'Vidonge',
  calc:'Kokotoa',again:'Hesabu mpya',ml:'ml',mg:'mg',days:'siku',day:'siku',
  dose:'Dozi (mg/kg)',once:'mara moja kwa siku',dayLbl:'Siku',
  w_err:'Weka uzito kati ya kg 0.5 na 120.',n_err:'Weka dozi.',c_err:'Weka nguvu ya sirapu na ujazo.',
@@ -139,7 +140,7 @@ function render(){
  set('t-title','title');set('t-sub','sub');set('t-s1','s1');set('t-w','w');set('t-age','age');
  set('n1','next');set('t-s2','s2');set('t-s3','s3');set('t-s4','s4');set('t-s5','s5');
  ['b2','b3','b4','b5'].forEach(i=>set(i,'back'));set('n3','next');set('n4','calc');set('again','again');
- set('t-conc','conc');set('t-cmg','cmg');set('t-cml','cml');set('t-tab','tab');
+ set('t-conc','conc');set('t-ctab','ctab');set('t-cmg','cmg');set('t-cml','cml');set('t-tab','tab');
  set('f-susp','susp');set('f-tab','tabl');
  const keep=$('age').value;$('age').innerHTML='';
  AGES.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=t('ages')[a];$('age').appendChild(o)});
@@ -155,7 +156,9 @@ function fillForms(){
  if(cur)c.value=cur;
  const tb=$('tabmg');const ct=tb.value;tb.innerHTML='';
  D.formulations.tablet.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.note;tb.appendChild(o)});
+ const oc=document.createElement('option');oc.value='custom';oc.textContent=t('custom');tb.appendChild(oc);
  if(ct)tb.value=ct;
+ $('customtab').style.display=tb.value==='custom'?'block':'none';
  $('custom').style.display=c.value==='custom'?'block':'none';
 }
 function show(id){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
@@ -220,7 +223,7 @@ function calcPhases(scheme,weight,mgkgList){
  return out;
 }
 function formulation(){
- if(S.form==='tab'){const f=D.formulations.tablet[+$('tabmg').value];return {type:'tab',mg:f.mg,split:f.split}}
+ if(S.form==='tab'){const v=$('tabmg').value;if(v==='custom')return {type:'tab',mg:+$('ctab').value,split:0.5};const f=D.formulations.tablet[+v];return {type:'tab',mg:f.mg,split:f.split}}
  const v=$('conc').value;
  if(v==='custom'){const mg=+$('cmg').value,ml=+$('cml').value;return {type:'susp',mg,ml}}
  const f=D.formulations.suspension[+v];return {type:'susp',mg:f.mg,ml:f.ml};
@@ -269,10 +272,11 @@ $('n1').onclick=()=>{
 $('n3').onclick=()=>{if(validate3()){fillForms();show('s4')}};
 $('f-susp').onclick=()=>{S.form='susp';$('f-susp').classList.add('sel');$('f-tab').classList.remove('sel');$('suspbox').style.display='block';$('tabbox').style.display='none'};
 $('f-tab').onclick=()=>{S.form='tab';$('f-tab').classList.add('sel');$('f-susp').classList.remove('sel');$('suspbox').style.display='none';$('tabbox').style.display='block'};
+$('tabmg').onchange=()=>{$('customtab').style.display=$('tabmg').value==='custom'?'block':'none'};
 $('conc').onchange=()=>{$('custom').style.display=$('conc').value==='custom'?'block':'none'};
 $('n4').onclick=()=>{
  const f=formulation();
- if(f.type==='susp'&&!(f.mg>0&&f.ml>0)){$('e4').textContent=t('c_err');return}
+ if((f.type==='susp'&&!(f.mg>0&&f.ml>0))||(f.type==='tab'&&!(f.mg>0))){$('e4').textContent=t('c_err');return}
  $('e4').textContent='';showResult();show('s5');
 };
 $('again').onclick=()=>{S={form:'susp'};$('w').value='';show('s1')};

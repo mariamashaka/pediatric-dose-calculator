@@ -1,58 +1,418 @@
 {
   "drug": "azithromycin",
-  "name": {"en": "Azithromycin", "sw": "Azithromycin"},
+  "name": {
+    "en": "Azithromycin",
+    "sw": "Azithromycin"
+  },
   "dependsOn": {
     "en": "Dose and duration depend on the pathogen / indication.",
     "sw": "Dozi na muda hutegemea kiini cha ugonjwa (vimelea) / sababu ya tiba."
   },
   "formulations": {
     "suspension": [
-      {"mg": 200, "ml": 5, "note": "200 mg/5 ml"},
-      {"mg": 125, "ml": 5, "note": "125 mg/5 ml (STG EML)"},
-      {"mg": 100, "ml": 5, "note": "100 mg/5 ml"}
+      {
+        "mg": 200,
+        "ml": 5,
+        "note": "200 mg/5 ml"
+      }
     ],
     "tablet": [
-      {"mg": 250, "split": 0.5, "note": "250 mg"},
-      {"mg": 500, "split": 0.5, "note": "500 mg"}
+      {
+        "mg": 250,
+        "split": 0.5,
+        "note": "250 mg"
+      },
+      {
+        "mg": 500,
+        "split": 0.5,
+        "note": "500 mg"
+      }
     ]
   },
   "schemes": [
-    {"id": "tonsillitis_stg", "name": {"en": "Pharyngotonsillitis", "sw": "Kuvimba koo / tonsili"}, "ages": ["1-5m","6-11m","1-11y","12-17y"],
-     "phases": [{"days": 3, "mgkg": 10}], "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.212"}},
-    {"id": "aom_stg", "name": {"en": "Acute otitis media", "sw": "Maambukizi makali ya sikio la kati"}, "ages": ["1-5m","6-11m","1-11y","12-17y"],
-     "phases": [{"days": 3, "mgkg": 10}], "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.209"}},
-    {"id": "adenoid_stg", "name": {"en": "Adenoid hypertrophy (symptoms > 5 days)", "sw": "Adenoidi zilizovimba"}, "ages": ["1-5m","6-11m","1-11y","12-17y"],
-     "phases": [{"days": 3, "mgkg": 10}], "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.210"}},
-    {"id": "pneumonia_stg", "name": {"en": "Atypical pneumonia (macrolide, age above 5 years)", "sw": "Nimonia isiyo ya kawaida (umri zaidi ya miaka 5)"}, "ages": ["1-11y","12-17y"],
-     "phases": [{"days": 5, "mgkg": 10}], "note": {"en": "STG: for children above 5 years.", "sw": "STG: kwa watoto zaidi ya miaka 5."},
-     "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.61"}},
-    {"id": "typhoid_stg", "name": {"en": "Typhoid fever", "sw": "Homa ya matumbo"}, "ages": ["1-5m","6-11m","1-11y","12-17y"],
-     "phases": [{"days": 7, "mgkg": 10}], "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.84"}},
-    {"id": "acs_stg", "name": {"en": "Acute chest syndrome in sickle cell (above 5 years)", "sw": "Acute chest syndrome (sickle cell, zaidi ya miaka 5)"}, "ages": ["1-11y","12-17y"],
-     "phases": [{"days": null, "mgkg": 10}], "note": {"en": "Added to IV antibiotics. STG gives no duration.", "sw": "Huongezwa kwenye antibiotiki za mshipa. STG haitaji muda."},
-     "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.117"}},
-    {"id": "measles_stg", "name": {"en": "Measles: severe mouth ulcers", "sw": "Surua: vidonda vikali vya mdomo"}, "ages": ["1-5m","6-11m","1-11y","12-17y"],
-     "phases": [{"days": 3, "mgkg": 10}], "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.279"}},
-    {"id": "trachoma_stg", "name": {"en": "Trachoma (mass treatment campaign)", "sw": "Trakoma (kampeni ya tiba kwa jamii)"}, "ages": ["1-5m","6-11m","1-11y","12-17y"],
-     "bands": [{"upTo": 14.99, "mgkg": 20}, {"upTo": 25.99, "mg": 400}, {"upTo": 35.99, "mg": 600}, {"upTo": 45.99, "mg": 800}, {"upTo": 999, "mg": 1000}],
-     "phases": [{"days": 1}], "note": {"en": "Single dose. Weight table.", "sw": "Dozi moja. Jedwali la uzito."},
-     "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.156 (Table 14.1)"}},
-    {"id": "sti_stg", "name": {"en": "Gonorrhoea / chlamydia (STI flow charts), adolescents", "sw": "Kisonono / klamidia (magonjwa ya zinaa), vijana"}, "ages": ["12-17y"],
-     "phases": [{"days": 1, "fixedMg": 1000}], "note": {"en": "1 g stat, given with cefixime 400 mg stat.", "sw": "1 g mara moja, pamoja na cefixime 400 mg."},
-     "src": {"status": "stg", "text": "STG Children & Adolescents 2017, p.249"}},
-
-    {"id": "tonsillitis_12", "name": {"en": "Streptococcal pharyngitis, 12 mg/kg", "sw": "Koo la streptococcus, 12 mg/kg"}, "ages": ["1-11y","12-17y"],
-     "phases": [{"days": 5, "mgkg": 12, "maxMg": 500}], "src": {"status": "draft", "text": "DRAFT: US label / AAP, not in project"}},
-    {"id": "cap_loading", "name": {"en": "Atypical pneumonia, international (day 1, then lower)", "sw": "Nimonia isiyo ya kawaida, kimataifa"}, "ages": ["6-11m","1-11y","12-17y"],
-     "phases": [{"days": 1, "mgkg": 10, "maxMg": 500}, {"days": 4, "mgkg": 5, "maxMg": 250}], "src": {"status": "draft", "text": "DRAFT: US label (CAP, 6 months and older), not in project"}},
-    {"id": "pertussis_young", "name": {"en": "Pertussis, under 6 months", "sw": "Kifaduro, chini ya miezi 6"}, "ages": ["1-5m"],
-     "phases": [{"days": 5, "mgkg": 10}], "src": {"status": "draft", "text": "DRAFT: CDC 2005 / MSF, not in project"}},
-    {"id": "pertussis_old", "name": {"en": "Pertussis, 6 months and older", "sw": "Kifaduro, miezi 6 na zaidi"}, "ages": ["6-11m","1-11y","12-17y"],
-     "phases": [{"days": 1, "mgkg": 10, "maxMg": 500}, {"days": 4, "mgkg": 5, "maxMg": 250}], "src": {"status": "draft", "text": "DRAFT: CDC 2005 / MSF, not in project"}},
-    {"id": "typhoid_20", "name": {"en": "Typhoid fever, 20 mg/kg", "sw": "Homa ya matumbo, 20 mg/kg"}, "ages": ["6-11m","1-11y","12-17y"],
-     "phases": [{"days": 7, "mgkg": 20, "maxMg": 1000}], "note": {"en": "MSF gives 10-20 mg/kg; this uses the upper dose.", "sw": "MSF: 10-20 mg/kg; hapa dozi ya juu."},
-     "src": {"status": "draft", "text": "DRAFT: MSF 2024 / WHO, not in project"}},
-    {"id": "cholera_20", "name": {"en": "Cholera, single dose", "sw": "Kipindupindu, dozi moja"}, "ages": ["1-11y","12-17y"],
-     "phases": [{"days": 1, "mgkg": 20, "maxMg": 1000}], "src": {"status": "draft", "text": "DRAFT: MSF / WHO, not in project"}}
+    {
+      "id": "tonsillitis_stg",
+      "name": {
+        "en": "Pharyngotonsillitis",
+        "sw": "Kuvimba koo / tonsili"
+      },
+      "ages": [
+        "1-5m",
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 3,
+          "mgkg": 10
+        }
+      ],
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.212"
+      }
+    },
+    {
+      "id": "aom_stg",
+      "name": {
+        "en": "Acute otitis media",
+        "sw": "Maambukizi makali ya sikio la kati"
+      },
+      "ages": [
+        "1-5m",
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 3,
+          "mgkg": 10
+        }
+      ],
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.209"
+      }
+    },
+    {
+      "id": "adenoid_stg",
+      "name": {
+        "en": "Adenoid hypertrophy (symptoms > 5 days)",
+        "sw": "Adenoidi zilizovimba"
+      },
+      "ages": [
+        "1-5m",
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 3,
+          "mgkg": 10
+        }
+      ],
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.210"
+      }
+    },
+    {
+      "id": "pneumonia_stg",
+      "name": {
+        "en": "Atypical pneumonia (macrolide, age above 5 years)",
+        "sw": "Nimonia isiyo ya kawaida (umri zaidi ya miaka 5)"
+      },
+      "ages": [
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 5,
+          "mgkg": 10
+        }
+      ],
+      "note": {
+        "en": "STG: for children above 5 years.",
+        "sw": "STG: kwa watoto zaidi ya miaka 5."
+      },
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.61"
+      }
+    },
+    {
+      "id": "typhoid_stg",
+      "name": {
+        "en": "Typhoid fever",
+        "sw": "Homa ya matumbo"
+      },
+      "ages": [
+        "1-5m",
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 7,
+          "mgkg": 10
+        }
+      ],
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.84"
+      }
+    },
+    {
+      "id": "acs_stg",
+      "name": {
+        "en": "Acute chest syndrome in sickle cell (above 5 years)",
+        "sw": "Acute chest syndrome (sickle cell, zaidi ya miaka 5)"
+      },
+      "ages": [
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": null,
+          "mgkg": 10
+        }
+      ],
+      "note": {
+        "en": "Added to IV antibiotics. STG gives no duration.",
+        "sw": "Huongezwa kwenye antibiotiki za mshipa. STG haitaji muda."
+      },
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.117"
+      }
+    },
+    {
+      "id": "measles_stg",
+      "name": {
+        "en": "Measles: severe mouth ulcers",
+        "sw": "Surua: vidonda vikali vya mdomo"
+      },
+      "ages": [
+        "1-5m",
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 3,
+          "mgkg": 10
+        }
+      ],
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.279"
+      }
+    },
+    {
+      "id": "trachoma_stg",
+      "name": {
+        "en": "Trachoma (mass treatment campaign)",
+        "sw": "Trakoma (kampeni ya tiba kwa jamii)"
+      },
+      "ages": [
+        "1-5m",
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "bands": [
+        {
+          "upTo": 14.99,
+          "mgkg": 20
+        },
+        {
+          "upTo": 25.99,
+          "mg": 400
+        },
+        {
+          "upTo": 35.99,
+          "mg": 600
+        },
+        {
+          "upTo": 45.99,
+          "mg": 800
+        },
+        {
+          "upTo": 999,
+          "mg": 1000
+        }
+      ],
+      "phases": [
+        {
+          "days": 1
+        }
+      ],
+      "note": {
+        "en": "Single dose. Weight table.",
+        "sw": "Dozi moja. Jedwali la uzito."
+      },
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.156 (Table 14.1)"
+      }
+    },
+    {
+      "id": "sti_stg",
+      "name": {
+        "en": "Gonorrhoea / chlamydia (STI flow charts), adolescents",
+        "sw": "Kisonono / klamidia (magonjwa ya zinaa), vijana"
+      },
+      "ages": [
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 1,
+          "fixedMg": 1000
+        }
+      ],
+      "note": {
+        "en": "1 g stat, given with cefixime 400 mg stat.",
+        "sw": "1 g mara moja, pamoja na cefixime 400 mg."
+      },
+      "src": {
+        "status": "stg",
+        "text": "STG Children & Adolescents 2017, p.249"
+      }
+    },
+    {
+      "id": "tonsillitis_12",
+      "name": {
+        "en": "Streptococcal pharyngitis, 12 mg/kg",
+        "sw": "Koo la streptococcus, 12 mg/kg"
+      },
+      "ages": [
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 5,
+          "mgkg": 12,
+          "maxMg": 500
+        }
+      ],
+      "src": {
+        "status": "draft",
+        "text": "DRAFT: US label / AAP, not in project"
+      }
+    },
+    {
+      "id": "cap_loading",
+      "name": {
+        "en": "Atypical pneumonia, international (day 1, then lower)",
+        "sw": "Nimonia isiyo ya kawaida, kimataifa"
+      },
+      "ages": [
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 1,
+          "mgkg": 10,
+          "maxMg": 500
+        },
+        {
+          "days": 4,
+          "mgkg": 5,
+          "maxMg": 250
+        }
+      ],
+      "src": {
+        "status": "draft",
+        "text": "DRAFT: US label (CAP, 6 months and older), not in project"
+      }
+    },
+    {
+      "id": "pertussis_young",
+      "name": {
+        "en": "Pertussis, under 6 months",
+        "sw": "Kifaduro, chini ya miezi 6"
+      },
+      "ages": [
+        "1-5m"
+      ],
+      "phases": [
+        {
+          "days": 5,
+          "mgkg": 10
+        }
+      ],
+      "src": {
+        "status": "draft",
+        "text": "DRAFT: CDC 2005 / MSF, not in project"
+      }
+    },
+    {
+      "id": "pertussis_old",
+      "name": {
+        "en": "Pertussis, 6 months and older",
+        "sw": "Kifaduro, miezi 6 na zaidi"
+      },
+      "ages": [
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 1,
+          "mgkg": 10,
+          "maxMg": 500
+        },
+        {
+          "days": 4,
+          "mgkg": 5,
+          "maxMg": 250
+        }
+      ],
+      "src": {
+        "status": "draft",
+        "text": "DRAFT: CDC 2005 / MSF, not in project"
+      }
+    },
+    {
+      "id": "typhoid_20",
+      "name": {
+        "en": "Typhoid fever, 20 mg/kg",
+        "sw": "Homa ya matumbo, 20 mg/kg"
+      },
+      "ages": [
+        "6-11m",
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 7,
+          "mgkg": 20,
+          "maxMg": 1000
+        }
+      ],
+      "note": {
+        "en": "MSF gives 10-20 mg/kg; this uses the upper dose.",
+        "sw": "MSF: 10-20 mg/kg; hapa dozi ya juu."
+      },
+      "src": {
+        "status": "draft",
+        "text": "DRAFT: MSF 2024 / WHO, not in project"
+      }
+    },
+    {
+      "id": "cholera_20",
+      "name": {
+        "en": "Cholera, single dose",
+        "sw": "Kipindupindu, dozi moja"
+      },
+      "ages": [
+        "1-11y",
+        "12-17y"
+      ],
+      "phases": [
+        {
+          "days": 1,
+          "mgkg": 20,
+          "maxMg": 1000
+        }
+      ],
+      "src": {
+        "status": "draft",
+        "text": "DRAFT: MSF / WHO, not in project"
+      }
+    }
   ]
 }
