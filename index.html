@@ -1,1173 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pediatric Drug Calculator</title>
-    
-    <style>
-        /* ===========================
-           STYLES (БЕЗ ИЗМЕНЕНИЙ)
-           =========================== */
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #000c6c;
-            min-height: 100vh;
-            padding: 10px;
-            line-height: 1.6;
-        }
-        
-        .container {
-            max-width: 600px;
-            margin: 20px auto;
-            background: #f8f4ee;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-        }
-        
-        header {
-            background: #f8f4ee;
-            color: #00003e;
-            padding: 25px 20px;
-            text-align: center;
-        }
-        
-        header h1 {
-            font-size: 25px;
-            margin-bottom: 8px;
-        }
-        
-        .subtitle {
-            font-size: 15px;
-            opacity: 0.95;
-        }
-        
-        .content {
-            padding: 25px 20px;
-        }
-        
-        .step {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-        
-        .step.active {
-            display: block;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .step h2 {
-            color: #000c6c;
-            font-size: 21px;
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 500;
-            font-size: 15px;
-        }
-        
-        select, input[type="number"] {
-            width: 100%;
-            padding: 12px;
-            font-size: 17px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            font-size: 17px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            margin-bottom: 5px;
-        }
-        
-        #autocomplete-results {
-            background: white;
-            border: 2px solid #000c6c;
-            border-top: none;
-            border-radius: 0 0 8px 8px;
-            max-height: 200px;
-            overflow-y: auto;
-            margin-bottom: 20px;
-        }
-        
-        .autocomplete-item {
-            padding: 12px;
-            cursor: pointer;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        
-        .autocomplete-item:hover {
-            background: #eeeef8;
-        }
-        
-        .autocomplete-item:last-child {
-            border-bottom: none;
-        }
-        
-        select:focus, input:focus {
-            outline: none;
-            border-color: #000c6c;
-        }
-        
-        .radio-group {
-            margin-bottom: 20px;
-        }
-        
-        .radio-group label {
-            padding: 12px;
-            margin-bottom: 10px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            cursor: pointer;
-            display: block;
-        }
-        
-        .radio-group input[type="radio"] {
-            margin-right: 10px;
-        }
-        
-        .radio-group label:hover {
-            border-color: #000c6c;
-            background: #eeeef8;
-        }
-        
-        .radio-group input[type="radio"]:checked + span {
-            font-weight: 600;
-        }
-        
-        .indication-text {
-            display: block;
-            font-size: 16px;
-            color: #333;
-            margin-bottom: 3px;
-        }
-        
-        .source-text {
-            font-size: 13px;
-            color: #000c6c;
-            font-style: italic;
-        }
-        
-.button-group {
-    display: flex;
-    gap: 10px;
-    margin-top: 25px;
-    position: sticky;
-    bottom: 20px;
-    background: white;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-    z-index: 100;
-}
-        
-        button {
-            flex: 1;
-            padding: 12px 20px;
-            font-size: 17px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        .btn-primary {
-            background: #000c6c;
-            color: white;
-        }
-        
-        .btn-primary:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 12, 108, 0.35);
-        }
-        
-        .btn-secondary {
-            background: #f0f0f0;
-            color: #555;
-        }
-        
-        .btn-secondary:hover:not(:disabled) {
-            background: #e0e0e0;
-        }
-        
-        .btn-success {
-            background: #b4491c;
-            color: white;
-            font-size: 19px;
-        }
-        
-        .result-card {
-            background: #eeeef8;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .result-section {
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        
-        .result-section:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-        
-        .result-section h3 {
-            color: #000c6c;
-            font-size: 17px;
-            margin-bottom: 10px;
-        }
-        
-        .highlight {
-            background: #f8e6dc;
-            padding: 15px;
-            border-radius: 8px;
-            border: 2px solid #000c6c;
-        }
-        
-        .administration-text {
-            font-size: 19px;
-            font-weight: 700;
-            color: #000;
-        }
-        
-        .important {
-            background: #f8e6dc;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #b4491c;
-        }
-        
-        .important ul {
-            margin-left: 20px;
-        }
-        
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-right: 8px;
-        }
-        
-        .verified {
-            background: #4caf50;
-            color: white;
-        }
-        
-        .draft {
-            background: #ffc107;
-            color: #333;
-        }
-        
-        footer {
-            background: #f1ebe2;
-            padding: 20px;
-            text-align: center;
-            border-top: 1px solid #e0e0e0;
-            font-size: 15px;
-        }
-        
-        .developer {
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 5px;
-        }
-        
-        .copyright {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-        
-        .notice {
-            color: #b4491c;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        
-        .contact {
-            color: #555;
-            font-size: 14px;
-        }
-        
-        .contact a {
-            color: #000c6c;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        
-        @media (max-width: 480px) {
-            .button-group {
-                flex-direction: column;
-            }
-            
-            button {
-                width: 100%;
-            }
-        }
-    
-        body { color: #00003e; }
-        header h1, .step h2, #result-dose strong { font-weight: 700; }
-        .step h2 { font-size: 22px; }
-        select, input, .result-card, .radio-group label { color: #00003e; }
-        select, input[type="number"], input[type="text"], .radio-group label { background: #ffffff; }
-        .radio-group label:has(input:checked) { border-color: #000c6c; font-weight: 700; }
-        @media (max-width: 480px) { body { padding: 6px; } .container { margin: 6px auto; } }
-            input[type="radio"] { accent-color: #000c6c; }
-        .button-group { background: #f8f4ee; box-shadow: none; }
-        .btn-secondary { background: transparent; color: #000c6c; border: 2px solid #000c6c; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pediatric Drug Calculator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#000c6c;min-height:100vh;padding:10px;line-height:1.6;color:#00003e}
+.container{max-width:600px;margin:20px auto;background:#f8f4ee;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,.2);overflow:hidden}
+header{padding:46px 20px 6px;text-align:center;position:relative}
+header h1{font-size:25px;margin-bottom:2px}
+.subtitle{font-size:16px;font-weight:600;color:#b4491c}
+.lang{position:absolute;top:12px;right:14px;display:flex;gap:4px}
+.lang button{border:2px solid #000c6c;background:#f8f4ee;color:#000c6c;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;cursor:pointer}
+.lang button.on{background:#000c6c;color:#f8f4ee}
+.tabs{display:flex;margin:12px 20px 0;border-bottom:3px solid #d9d2c6}
+.tab{flex:1;padding:12px 6px;font-size:17px;font-weight:700;background:none;border:none;border-bottom:4px solid transparent;margin-bottom:-3px;color:#5a5a70;cursor:pointer}
+.tab.on{color:#000c6c;border-bottom-color:#000c6c}
+.tab.glow{color:#b4491c;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{background:transparent}50%{background:#f8e6dc}}
+.content{padding:18px 20px 25px}
+.step{display:none}.step.active{display:block;animation:f .3s ease}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{color:#000c6c;font-size:21px;margin-bottom:14px}
+label.l{display:block;margin-bottom:6px;font-weight:600;font-size:16px}
+select,input[type=number]{width:100%;padding:12px;font-size:17px;border:2px solid #d9d2c6;border-radius:8px;margin-bottom:16px;background:#fff;color:#00003e}
+select:focus,input:focus{outline:none;border-color:#000c6c}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:2px solid #d9d2c6;border-radius:8px;background:#fff;font-size:16px;color:#00003e;cursor:pointer}
+.opt:hover,.opt.sel{border-color:#000c6c;background:#eeeef8}
+.opt b{display:block}.opt small{color:#5a5a70;display:block}
+.src{display:inline-block;margin:4px 6px 0 0;font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px}
+.src.stg2026{background:#000c6c;color:#f8f4ee}
+.src.stg2017{background:#e4e4f4;color:#000c6c}
+.src.who{background:#dfeee4;color:#1f5a35}
+.src.draft{background:#f8e6dc;color:#b4491c}
+.hint{background:#f8e6dc;border-left:4px solid #b4491c;padding:10px 12px;border-radius:6px;margin:0 0 16px;font-size:15px}
+.hint button{display:block;margin-top:8px;border:2px solid #b4491c;background:#f8f4ee;color:#b4491c;font-weight:700;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer}
+.rangeline{background:#fff;border:2px solid #000c6c;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:17px}
+.rangeline b{color:#000c6c;font-size:19px}
+.rangeline span{color:#5a5a70;font-size:15px}
+.dep{color:#5a5a70;font-size:15px;margin:-8px 0 14px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btns{display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;padding:14px;font-size:17px;font-weight:700;border-radius:8px;cursor:pointer;border:2px solid #000c6c}
+.btn.p{background:#000c6c;color:#f8f4ee}.btn.s{background:#f8f4ee;color:#000c6c}
+.res{background:#fff;border:2px solid #000c6c;border-radius:10px;padding:14px;margin-bottom:14px}
+.res .ph{color:#5a5a70;font-size:14px;font-weight:600}
+.res .big{font-size:26px;font-weight:800;color:#000c6c}
+.res .big span{color:#b4491c}
+.res .sub{font-size:15px}
+.note{font-size:14px;color:#5a5a70;margin-top:8px}
+.warn{background:#fdecea;border-left:4px solid #b4491c;padding:10px 12px;border-radius:6px;margin-bottom:14px;font-weight:600;font-size:15px}
+.err{color:#b4491c;font-weight:700;margin-bottom:12px}
+.chk{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:16px;font-weight:600}
+.chk input{width:22px;height:22px;accent-color:#000c6c}
+.info{font-size:15px;color:#00003e;background:#eeeef8;border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.legend{font-size:13px;color:#5a5a70;margin-top:6px}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>PEDIATRIC DRUG CALCULATOR</h1>
-            <p class="subtitle">Evidence-based dosing for pediatric patients</p>
-        </header>
+<div class="container">
+<header>
+ <div class="lang"><button id="l-en" class="on">EN</button><button id="l-sw">SW</button></div>
+ <h1 id="t-title"></h1><div class="subtitle" id="t-sub"></div>
+</header>
+<div class="tabs"><button class="tab on" id="tab-simple"></button><button class="tab" id="tab-det"></button></div>
+<div class="content">
 
-        <main class="content">
-            
-            <!-- Step 1: Drug Selection -->
-            <section id="step-1" class="step active">
-                <h2>Select Drug</h2>
-                
-                <label for="drug-search">Search medication:</label>
-                <input type="text" id="drug-search" placeholder="Type drug name..." autocomplete="off">
-                <div id="autocomplete-results" style="display: none;"></div>
-                
-                <p style="text-align: center; margin: 15px 0; color: #999;">OR</p>
-                
-                <label for="drug-select">Choose from list:</label>
-                <select id="drug-select">
-                    <option value="">-- Select a drug --</option>
-                </select>
-                <div class="button-group">
-                    <button id="btn-next-1" class="btn-primary" disabled>Next →</button>
-                </div>
-            </section>
+<!-- shared: child -->
+<div class="step active" id="s1">
+ <h2 id="t-s1"></h2>
+ <label class="l" for="w" id="t-w"></label>
+ <input type="number" id="w" step="0.1" min="0.5" max="120" inputmode="decimal">
+ <label class="l" for="age" id="t-age"></label>
+ <select id="age"></select>
+ <div id="e1" class="err"></div>
+ <div class="btns"><button class="btn p" id="n1"></button></div>
+</div>
 
-            <!-- Step 2: Indication -->
-            <section id="step-2" class="step">
-                <h2 id="drug-name-title"></h2>
-                <label>Select indication:</label>
-                <div id="indications-container" class="radio-group"></div>
-                <div class="button-group">
-                    <button id="btn-back-2" class="btn-secondary">← Back</button>
-                    <button id="btn-next-2" class="btn-primary" disabled>Next →</button>
-                </div>
-            </section>
+<!-- simple: dose -->
+<div class="step" id="sd">
+ <h2 id="t-sd"></h2>
+ <div id="pyl"></div>
+ <div class="rangeline" id="rangeline"></div>
+ <label class="l" for="mgkg" id="t-mgkg"></label>
+ <input type="number" id="mgkg" step="0.5" min="0.5" inputmode="decimal">
+ <label class="chk"><input type="checkbox" id="load"><span id="t-load"></span></label>
+ <div id="mgkg2box" style="display:none"><label class="l" for="mgkg2" id="t-mgkg2"></label><input type="number" id="mgkg2" step="0.5" min="0.5" inputmode="decimal"></div>
+ <label class="l" for="days" id="t-days"></label>
+ <input type="number" id="days" step="1" min="1" max="30" inputmode="numeric">
+ <div class="dep" id="onceline"></div>
+ <div id="ed" class="err"></div>
+ <div class="hint" id="goDet"></div>
+ <div class="btns"><button class="btn s" id="bd"></button><button class="btn p" id="nd"></button></div>
+</div>
 
-            <!-- Step 3: Regimen Selection (НОВЫЙ ШАГ!) -->
-            <section id="step-3" class="step">
-                <h2>Select Dosing Regimen</h2>
-                <div id="regimen-container" class="radio-group"></div>
-                <div class="button-group">
-                    <button id="btn-back-3" class="btn-secondary">← Back</button>
-                    <button id="btn-next-3" class="btn-primary" disabled>Next →</button>
-                </div>
-            </section>
+<!-- detailed: indication -->
+<div class="step" id="di">
+ <h2 id="t-di"></h2>
+ <div id="indlist"></div>
+ <div class="btns"><button class="btn s" id="bi"></button></div>
+</div>
 
-            <!-- Step 4: Patient Weight (БЫЛ ШАГ 3) -->
-            <section id="step-4" class="step">
-                <h2>Patient Weight</h2>
-                <label for="weight-input">Enter weight (kg):</label>
-                <input type="number" id="weight-input" min="0.5" max="150" step="0.1" placeholder="e.g., 10.5">
-                
-                <label>Age group (optional):</label>
-                <div class="radio-group">
-                    <label>
-                        <input type="radio" name="age-group" value="neonate">
-                        <span>Neonate (0-28 days)</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="age-group" value="infant">
-                        <span>Infant (1-12 months)</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="age-group" value="child">
-                        <span>Child (1-12 years)</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="age-group" value="adolescent">
-                        <span>Adolescent (13-18 years)</span>
-                    </label>
-                </div>
-                <div class="button-group">
-                    <button id="btn-back-4" class="btn-secondary">← Back</button>
-                    <button id="btn-next-4" class="btn-primary" disabled>Next →</button>
-                </div>
-            </section>
+<!-- detailed: options -->
+<div class="step" id="do">
+ <h2 id="t-do"></h2>
+ <div class="info" id="indinfo" style="display:none"></div>
+ <div id="optlist"></div>
+ <div class="legend" id="legend"></div>
+ <div class="btns"><button class="btn s" id="bo"></button></div>
+</div>
 
-            <!-- Step 5: Formulation (БЫЛ ШАГ 4) -->
-            <section id="step-5" class="step">
-                <h2>Select Formulation</h2>
-                <label>Choose form:</label>
-                <div id="formulation-container" class="radio-group"></div>
-                <div class="button-group">
-                    <button id="btn-back-5" class="btn-secondary">← Back</button>
-                    <button id="btn-next-5" class="btn-primary" disabled>Next →</button>
-                </div>
-            </section>
+<!-- detailed: dose -->
+<div class="step" id="s3">
+ <h2 id="t-s3"></h2>
+ <div id="dosebox"></div>
+ <div id="e3" class="err"></div>
+ <div class="btns"><button class="btn s" id="b3"></button><button class="btn p" id="n3"></button></div>
+</div>
 
-            <!-- Step 6: Concentration (БЫЛ ШАГ 5) -->
-            <section id="step-6" class="step">
-                <h2>Select Concentration</h2>
-                <label>Choose available strength:</label>
-                <div id="concentration-container" class="radio-group"></div>
-                
-                <div id="custom-concentration" style="display: none; margin-top: 15px; padding: 15px; background: #fafafa; border-radius: 8px;">
-                    <label>Custom concentration:</label>
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <input type="number" id="custom-mg" placeholder="mg" min="1" step="1" style="flex: 1; margin: 0;">
-                        <span style="font-weight: 600;">mg in</span>
-                        <input type="number" id="custom-ml" placeholder="ml" min="0.1" step="0.1" style="flex: 1; margin: 0;">
-                        <span style="font-weight: 600;">ml</span>
-                    </div>
-                </div>
-                
-                <div class="button-group">
-                    <button id="btn-back-6" class="btn-secondary">← Back</button>
-                    <button id="btn-calculate" class="btn-success" disabled>Calculate 🧮</button>
-                </div>
-            </section>
+<!-- form -->
+<div class="step" id="s4">
+ <h2 id="t-s4"></h2>
+ <div class="row"><button class="opt sel" id="f-susp"></button><button class="opt" id="f-tab"></button></div>
+ <div id="suspbox">
+  <label class="l" for="conc" id="t-conc"></label><select id="conc"></select>
+  <div id="custom" style="display:none"><div class="row"><div><label class="l" id="t-cmg"></label><input type="number" id="cmg" step="any" min="1"></div><div><label class="l" id="t-cml"></label><input type="number" id="cml" step="any" min="1" value="5"></div></div></div>
+ </div>
+ <div id="tabbox" style="display:none">
+  <label class="l" for="tabmg" id="t-tab"></label><select id="tabmg"></select>
+  <div id="customtab" style="display:none"><label class="l" id="t-ctab"></label><input type="number" id="ctab" step="any" min="1"></div>
+ </div>
+ <div id="e4" class="err"></div>
+ <div class="btns"><button class="btn s" id="b4"></button><button class="btn p" id="n4"></button></div>
+</div>
 
-            <!-- Step 7: Results (БЫЛ ШАГ 6) -->
-            <section id="step-7" class="step">
-                <h2>📊 Result</h2>
-                <div class="result-card">
-                    <div class="result-section">
-                        <h3>Patient Information</h3>
-                        <p id="result-patient"></p>
-                    </div>
-                    <div class="result-section">
-                        <h3>Prescribed Dose</h3>
-                        <div id="result-dose"></div>
-                    </div>
-                    <div class="result-section highlight">
-                        <h3>💊 Administration</h3>
-                        <p id="result-admin" class="administration-text"></p>
-                        <div id="tablet-options" style="margin-top: 15px;"></div>
-                    </div>
-                    <div class="result-section important" id="notes-section">
-                        <h3>⚠️ Important</h3>
-                        <ul id="notes-list"></ul>
-                    </div>
-                    <div class="result-section">
-                        <p id="result-source"></p>
-                    </div>
-                </div>
-                
-                <button id="btn-more-info" class="btn-secondary" style="width: 100%; margin-bottom: 10px;">
-                    📖 More Information
-                </button>
-                
-                <div id="more-info-section" style="display: none; margin-bottom: 20px;">
-                    <div class="result-card" style="background: #fff9e6;">
-                        <div id="more-info-content"></div>
-                    </div>
-                </div>
-                
-                <div class="button-group">
-                    <button id="btn-print" class="btn-secondary">🖨️ Print</button>
-                    <button id="btn-new" class="btn-primary">🔄 New Calculation</button>
-                </div>
-            </section>
+<!-- result -->
+<div class="step" id="s5">
+ <h2 id="t-s5"></h2>
+ <div id="warns"></div>
+ <div id="out"></div>
+ <div class="hint" id="more"></div>
+ <div class="btns"><button class="btn s" id="b5"></button><button class="btn p" id="again"></button></div>
+</div>
 
-        </main>
+</div></div>
+<script>
+const T={
+en:{title:'Pediatric Drug Calculator',sub:'Azithromycin',simple:'Simple',det:'Detailed',
+ s1:'Child',w:'Weight (kg)',age:'Age',a6w:'Under 6 weeks',a6p:'6 weeks and older',
+ next:'Next',back:'Back',s3:'Dose',s4:'Form',s5:'Result',sd:'Dose',di:'What are you treating?',do:'Choose a scheme',
+ range:'Usual range',once:'once a day',mgkg:'Dose (mg/kg)',mgkgph:'Enter mg/kg',load:'Higher dose on day 1, then lower',mgkg2:'Dose from day 2 (mg/kg)',
+ days:'Days (optional)',onceLine:'Given once a day.',
+ conc:'Syrup concentration',custom:'Custom…',cmg:'mg',cml:'in ml',tab:'Tablet strength',ctab:'Tablet strength, mg',susp:'Syrup',tabl:'Tablets',
+ calc:'Calculate',again:'New calculation',ml:'ml',mg:'mg',days_:'days',dayLbl:'Day',
+ dose:'Dose (mg/kg)',
+ w_err:'Enter weight between 0.5 and 120 kg.',n_err:'Enter a dose in mg/kg.',c_err:'Enter the strength and the volume.',
+ pyl:'Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis. Use only if needed; there is no azithromycin scheme in the neonatal STG.',
+ goDet:'Need the condition, severity or sources? The Detailed tab shows them.',goBtn:'Open Detailed',
+ more:'Need more detail (condition, severity, sources)? Open the Detailed tab.',
+ split:'tablet(s)',cap:'capped at the maximum for this scheme',single:'single dose',fixed:'fixed dose',
+ courseMl:'Course total',courseTab:'Course total',
+ w_hi:'Above the usual 10–20 mg/kg range. Check the dose.',w_max:'Above 500 mg per dose. A maximum of 500 mg is usual; 1 g only in single-dose schemes.',
+ legend:'STG 2026 = national STG-NEMLIT 7th edition (main source). STG 2017 = Children and Adolescents (not proofread: check). WHO = Pocket Book. Draft = from outside the project files, to be confirmed.',
+ pg:'p.',noPage:'',fixedDose:'fixed dose'},
+sw:{title:'Kikokotoo cha Dozi za Watoto',sub:'Azithromycin',simple:'Rahisi',det:'Kina',
+ s1:'Mtoto',w:'Uzito (kg)',age:'Umri',a6w:'Chini ya wiki 6',a6p:'Wiki 6 na zaidi',
+ next:'Endelea',back:'Rudi',s3:'Dozi',s4:'Aina ya dawa',s5:'Matokeo',sd:'Dozi',di:'Unatibu nini?',do:'Chagua mpango',
+ range:'Kiwango cha kawaida',once:'mara moja kwa siku',mgkg:'Dozi (mg/kg)',mgkgph:'Weka mg/kg',load:'Dozi kubwa siku ya 1, kisha ndogo',mgkg2:'Dozi kuanzia siku ya 2 (mg/kg)',
+ days:'Siku (si lazima)',onceLine:'Hutolewa mara moja kwa siku.',
+ conc:'Nguvu ya sirapu',custom:'Nyingine…',cmg:'mg',cml:'katika ml',tab:'Nguvu ya kidonge',ctab:'Nguvu ya kidonge, mg',susp:'Sirapu',tabl:'Vidonge',
+ calc:'Kokotoa',again:'Hesabu mpya',ml:'ml',mg:'mg',days_:'siku',dayLbl:'Siku',
+ dose:'Dozi (mg/kg)',
+ w_err:'Weka uzito kati ya kg 0.5 na 120.',n_err:'Weka dozi kwa mg/kg.',c_err:'Weka nguvu na ujazo.',
+ pyl:'Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis. Tumia ikibidi tu; mwongozo wa watoto wachanga hauna mpango wa azithromycin.',
+ goDet:'Unahitaji ugonjwa, ukali au vyanzo? Kichupo cha Kina kinaonyesha.',goBtn:'Fungua Kina',
+ more:'Unahitaji maelezo zaidi (ugonjwa, ukali, vyanzo)? Fungua kichupo cha Kina.',
+ split:'kidonge',cap:'imefikia kiwango cha juu cha mpango huu',single:'dozi moja',fixed:'dozi maalum',
+ courseMl:'Jumla ya tiba',courseTab:'Jumla ya tiba',
+ w_hi:'Juu ya kiwango cha kawaida cha 10–20 mg/kg. Angalia dozi.',w_max:'Zaidi ya 500 mg kwa dozi. Kiwango cha juu cha kawaida ni 500 mg; 1 g kwa dozi moja tu.',
+ legend:'STG 2026 = STG-NEMLIT toleo la 7 (chanzo kikuu). STG 2017 = Watoto na Vijana (haikuhakikiwa vizuri: angalia). WHO = Pocket Book. Rasimu = kutoka nje ya mafaili ya mradi, kuthibitishwa.',
+ pg:'uk.',noPage:'',fixedDose:'dozi maalum'}
+};
+const SRC={stg2026:'STG 2026',stg2017:'STG 2017',who:'WHO',draft:'Draft'};
+let L='en',D=null,S={mode:'simple',form:'susp'};
+const $=id=>document.getElementById(id),t=k=>T[L][k];
+const r1=x=>Math.round(x*10)/10;
+const nm=o=>(o&&(o[L]||o.en))||'';
 
-        <footer>
-            <p class="developer">Developed by Dr. Mariia Rukavishnikova</p>
-            <p class="copyright">© 2026 Drug Dosage Calculator</p>
-            <p class="notice">⚠️ Calculator is under active development</p>
-            <p class="contact">Questions or suggestions? WhatsApp: <a href="https://wa.me/255756977282">+255 756 977 282</a></p>
-        </footer>
-    </div>
-
-    <script>
-        // ===========================
-        // JAVASCRIPT
-        // ===========================
-        
-        let currentStep = 1;
-        let drugsList = [];
-        let selectedDrug = null;
-        let drugData = null;
-        let calculation = {
-            indication: null,
-            regimen: null,  // НОВОЕ ПОЛЕ!
-            weight: null,
-            ageGroup: null,
-            formulation: null,
-            concentration: null
-        };
-        
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', init);
-        
-        async function init() {
-            await loadDrugs();
-            setupEventListeners();
-        }
-        
-        // Load drugs list
-        async function loadDrugs() {
-            try {
-                const response = await fetch('data/drugs-list.json');
-                drugsList = await response.json();
-                populateDrugDropdown();
-            } catch (error) {
-                console.error('Error loading drugs:', error);
-                alert('Error loading drug database. Please check data folder.');
-            }
-        }
-        
-        function populateDrugDropdown() {
-            const select = document.getElementById('drug-select');
-            drugsList.forEach(drug => {
-                const option = document.createElement('option');
-                option.value = drug.id;
-                option.textContent = `${drug.name} ${drug.verified ? '🟢' : '🟡'}`;
-                select.appendChild(option);
-            });
-        }
-        
-        // Setup event listeners
-        function setupEventListeners() {
-            // Step 1
-            document.getElementById('drug-search').addEventListener('input', handleSearch);
-            document.getElementById('drug-select').addEventListener('change', handleDrugSelect);
-            document.getElementById('btn-next-1').addEventListener('click', () => goToStep(2));
-            
-            // Step 2
-            document.getElementById('btn-back-2').addEventListener('click', () => goToStep(1));
-            document.getElementById('btn-next-2').addEventListener('click', () => goToStep(3));
-            
-            // Step 3 (НОВЫЙ!)
-            document.getElementById('btn-back-3').addEventListener('click', () => goToStep(2));
-            document.getElementById('btn-next-3').addEventListener('click', () => goToStep(4));
-            
-            // Step 4 (было 3)
-            document.getElementById('weight-input').addEventListener('input', validateWeight);
-            document.getElementById('btn-back-4').addEventListener('click', () => goToStep(3));
-            document.getElementById('btn-next-4').addEventListener('click', () => goToStep(5));
-            
-            // Step 5 (было 4)
-            document.getElementById('btn-back-5').addEventListener('click', () => goToStep(4));
-            document.getElementById('btn-next-5').addEventListener('click', () => goToStep(6));
-            
-            // Step 6 (было 5)
-            document.getElementById('btn-back-6').addEventListener('click', () => goToStep(5));
-            document.getElementById('btn-calculate').addEventListener('click', calculate);
-            document.getElementById('custom-mg').addEventListener('input', validateCustomConcentration);
-            document.getElementById('custom-ml').addEventListener('input', validateCustomConcentration);
-            
-            // Step 7 (было 6)
-            document.getElementById('btn-print').addEventListener('click', () => window.print());
-            document.getElementById('btn-new').addEventListener('click', reset);
-            document.getElementById('btn-more-info').addEventListener('click', toggleMoreInfo);
-        }
-        
-        // Toggle More Information section
-        function toggleMoreInfo() {
-            const section = document.getElementById('more-info-section');
-            const btn = document.getElementById('btn-more-info');
-            
-            if (section.style.display === 'none') {
-                section.style.display = 'block';
-                btn.textContent = '📖 Hide Information';
-            } else {
-                section.style.display = 'none';
-                btn.textContent = '📖 More Information';
-            }
-        }
-        
-        // Handle search input
-        function handleSearch(e) {
-            const searchTerm = e.target.value.toLowerCase().trim();
-            const resultsDiv = document.getElementById('autocomplete-results');
-            
-            if (searchTerm.length < 2) {
-                resultsDiv.style.display = 'none';
-                return;
-            }
-            
-            const matches = drugsList.filter(drug => 
-                drug.name.toLowerCase().includes(searchTerm)
-            );
-            
-            if (matches.length === 0) {
-                resultsDiv.style.display = 'none';
-                return;
-            }
-            
-            resultsDiv.innerHTML = matches.map(drug => `
-                <div class="autocomplete-item" data-drug-id="${drug.id}">
-                    ${drug.name} ${drug.verified ? '🟢' : '🟡'}
-                </div>
-            `).join('');
-            
-            resultsDiv.style.display = 'block';
-            
-            // Add click handlers
-            resultsDiv.querySelectorAll('.autocomplete-item').forEach(item => {
-                item.addEventListener('click', () => {
-                    const drugId = item.dataset.drugId;
-                    document.getElementById('drug-select').value = drugId;
-                    document.getElementById('drug-search').value = '';
-                    resultsDiv.style.display = 'none';
-                    handleDrugSelect({ target: { value: drugId } });
-                });
-            });
-        }
-        
-        // Handle drug selection
-        async function handleDrugSelect(e) {
-            const drugId = e.target.value;
-            if (!drugId) {
-                document.getElementById('btn-next-1').disabled = true;
-                return;
-            }
-            
-            selectedDrug = drugsList.find(d => d.id === drugId);
-            
-            try {
-                const response = await fetch(`data/${drugId}.json`);
-                drugData = await response.json();
-                document.getElementById('btn-next-1').disabled = false;
-            } catch (error) {
-                console.error('Error loading drug data:', error);
-                alert('Error loading drug information.');
-            }
-        }
-        
-        // Navigate between steps
-        function goToStep(step) {
-            // Hide all
-            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-            
-            // Show target
-            document.getElementById(`step-${step}`).classList.add('active');
-            currentStep = step;
-            
-            // Populate data based on step
-            if (step === 2) populateIndications();
-            if (step === 3) populateRegimens();      // НОВОЕ!
-            if (step === 5) populateFormulations();  // БЫЛО 4
-            if (step === 6) populateConcentrations(); // БЫЛО 5
-            
-            window.scrollTo(0, 0);
-        }
-        
-        // Populate indications (ШАГ 2)
-        function populateIndications() {
-            document.getElementById('drug-name-title').textContent = drugData.drugName;
-            const container = document.getElementById('indications-container');
-            
-            // Показываем только названия показаний
-            container.innerHTML = drugData.indications.map((ind, i) => `
-                <label>
-                    <input type="radio" name="indication" value="${i}">
-                    <span class="indication-text">${ind.condition}</span>
-                </label>
-            `).join('');
-            
-            // Сбрасываем кнопку Next
-            document.getElementById('btn-next-2').disabled = true;
-            
-            container.querySelectorAll('input').forEach(input => {
-                input.addEventListener('change', () => {
-                    calculation.indication = drugData.indications[input.value];
-                    document.getElementById('btn-next-2').disabled = false;
-                });
-            });
-        }
-        
-        // Populate regimens (НОВАЯ ФУНКЦИЯ для ШАГА 3)
-        function populateRegimens() {
-            const container = document.getElementById('regimen-container');
-            const indication = calculation.indication;
-            
-            // Проверяем, есть ли варианты схем
-            if (indication.regimens && indication.regimens.length > 1) {
-                // Показываем выбор схемы
-                container.innerHTML = indication.regimens.map((regimen, i) => `
-                    <label>
-                        <input type="radio" name="regimen" value="${i}">
-                        <span class="indication-text">${regimen.name}: ${regimen.dosing} × ${regimen.duration}</span>
-                        <span class="source-text">[${regimen.source}]</span>
-                    </label>
-                `).join('');
-                
-                // Ждем выбора схемы
-                document.getElementById('btn-next-3').disabled = true;
-                
-                // Слушатель для выбора схемы
-                container.querySelectorAll('input').forEach(input => {
-                    input.addEventListener('change', () => {
-                        calculation.regimen = indication.regimens[input.value];
-                        document.getElementById('btn-next-3').disabled = false;
-                    });
-                });
-            } else {
-                // Только одна схема - пропускаем этот шаг
-                calculation.regimen = indication.regimens ? indication.regimens[0] : indication;
-                goToStep(4); // Пропускаем сразу к шагу 4 (вес)
-            }
-        }
-        
-        // Validate weight
-        function validateWeight() {
-            const weight = parseFloat(document.getElementById('weight-input').value);
-            const valid = weight >= 0.5 && weight <= 150;
-            
-            if (valid) {
-                calculation.weight = weight;
-                const ageRadio = document.querySelector('input[name="age-group"]:checked');
-                calculation.ageGroup = ageRadio ? ageRadio.value : null;
-            }
-            
-            document.getElementById('btn-next-4').disabled = !valid;
-        }
-        
-        // Populate formulations
-        function populateFormulations() {
-            const container = document.getElementById('formulation-container');
-            const forms = drugData.formulations;
-            
-            let html = '';
-            if (forms.suspension?.length) {
-                html += `<label><input type="radio" name="formulation" value="suspension"><span>Oral Suspension / Syrup</span></label>`;
-            }
-            if (forms.tablet?.length) {
-                html += `<label><input type="radio" name="formulation" value="tablet"><span>Tablets</span></label>`;
-            }
-            
-            container.innerHTML = html;
-            
-            container.querySelectorAll('input').forEach(input => {
-                input.addEventListener('change', () => {
-                    calculation.formulation = input.value;
-                    document.getElementById('btn-next-5').disabled = false;
-                });
-            });
-        }
-        
-        // Populate concentrations
-        function populateConcentrations() {
-            const container = document.getElementById('concentration-container');
-            const items = drugData.formulations[calculation.formulation];
-            
-            let html = items.map((item, i) => {
-                const label = calculation.formulation === 'suspension' 
-                    ? `${item.concentration} ${item.common ? '(standard)' : ''}`
-                    : `${item.strength} ${item.divisible ? '(divisible)' : '(do not split)'}`;
-                
-                return `<label><input type="radio" name="concentration" value="${i}"><span>${label}</span></label>`;
-            }).join('');
-            
-            // Add custom option
-            html += `<label><input type="radio" name="concentration" value="custom"><span>Custom concentration</span></label>`;
-            
-            container.innerHTML = html;
-            
-            container.querySelectorAll('input').forEach(input => {
-                input.addEventListener('change', () => {
-                    if (input.value === 'custom') {
-                        document.getElementById('custom-concentration').style.display = 'block';
-                        document.getElementById('custom-mg').value = '';
-                        document.getElementById('custom-ml').value = '';
-                        calculation.concentration = null;
-                        document.getElementById('btn-calculate').disabled = true;
-                    } else {
-                        document.getElementById('custom-concentration').style.display = 'none';
-                        calculation.concentration = items[input.value];
-                        document.getElementById('btn-calculate').disabled = false;
-                    }
-                });
-            });
-        }
-        
-        // Validate custom concentration
-        function validateCustomConcentration() {
-            const mg = parseFloat(document.getElementById('custom-mg').value);
-            const ml = parseFloat(document.getElementById('custom-ml').value);
-            
-            if (mg > 0 && ml > 0) {
-                calculation.concentration = {
-                    concentration: `${mg}mg/${ml}ml`,
-                    custom: true,
-                    mg: mg,
-                    ml: ml
-                };
-                document.getElementById('btn-calculate').disabled = false;
-            } else {
-                document.getElementById('btn-calculate').disabled = true;
-            }
-        }
-        
-        // Calculate dose (ОБНОВЛЕННАЯ!)
-        function calculate() {
-            const regimen = calculation.regimen;
-            
-            // Get mg/kg dose from regimen
-            let mgPerKg = 10; // default
-            
-            // Check for neonatal special dosing
-            if (calculation.ageGroup === 'neonate' && 
-                drugData.ageRestrictions?.neonate?.specialDosing) {
-                const match = drugData.ageRestrictions.neonate.dose.match(/(\d+\.?\d*)/);
-                mgPerKg = match ? parseFloat(match[1]) : 10;
-            } else {
-                // Extract mg/kg from regimen.dosing
-                const match = regimen.dosing.match(/(\d+\.?\d*)\s*mg\/kg/);
-                mgPerKg = match ? parseFloat(match[1]) : 10;
-            }
-            
-            // Calculate dose in mg
-            const doseMg = mgPerKg * calculation.weight;
-            
-            // Check max dose if specified
-            let maxDose = null;
-            if (regimen.maxDose) {
-                const maxMatch = regimen.maxDose.match(/(\d+\.?\d*)/);
-                maxDose = maxMatch ? parseFloat(maxMatch[1]) : null;
-            }
-            
-            // Apply max dose if needed
-            const finalDoseMg = maxDose && doseMg > maxDose ? maxDose : doseMg;
-            
-            // Calculate volume or tablets
-            let adminText = '';
-            let tabletOptionsHtml = '';
-            
-            if (calculation.formulation === 'suspension') {
-                let mgPerMl;
-                
-                if (calculation.concentration.custom) {
-                    mgPerMl = calculation.concentration.mg / calculation.concentration.ml;
-                } else {
-                    const parts = calculation.concentration.concentration.match(/(\d+\.?\d*)mg\/(\d+\.?\d*)ml/);
-                    mgPerMl = parseFloat(parts[1]) / parseFloat(parts[2]);
-                }
-                
-                const volumeMl = finalDoseMg / mgPerMl;
-                adminText = `${volumeMl.toFixed(1)} ml (suspension ${calculation.concentration.concentration}) ${regimen.frequency}, ${regimen.duration}`;
-                
-                // Добавляем warning про бутыльки если есть bottleSizes
-                if (calculation.concentration.bottleSizes) {
-                    const dailyMl = volumeMl;
-                    const totalMl = dailyMl * parseFloat(regimen.duration.match(/\d+/)[0]);
-                    const bottleSize = calculation.concentration.bottleSizes[0]; // стандартный размер
-                    
-                    if (totalMl > bottleSize) {
-                        const bottlesNeeded = Math.ceil(totalMl / bottleSize);
-                        adminText += `\n⚠️ BOTTLE WARNING: Need ${bottlesNeeded} bottle(s) for full course`;
-                    }
-                }
-                
-            } else {
-                // Tablets with divisible parts
-                const strength = parseFloat(calculation.concentration.strength.match(/(\d+)/)[1]);
-                const exactTablets = finalDoseMg / strength;
-                
-                if (calculation.concentration.divisible && calculation.concentration.divisibleParts) {
-                    // Show calculated dose first
-                    adminText = `Calculated: ${exactTablets.toFixed(2)} tablet(s) = ${finalDoseMg.toFixed(1)} mg`;
-                    
-                    // Calculate all available options
-                    const allOptions = calculation.concentration.divisibleParts.map(part => {
-                        const actualMg = part * strength;
-                        const actualMgPerKg = actualMg / calculation.weight;
-                        const deviation = ((actualMg - finalDoseMg) / finalDoseMg * 100);
-                        
-                        return { part, actualMg, actualMgPerKg, deviation };
-                    });
-                    
-                    // Find best option LOWER than calculated dose
-                    const lowerOptions = allOptions.filter(opt => opt.deviation < 0);
-                    const bestLower = lowerOptions.length > 0 
-                        ? lowerOptions.reduce((best, current) => 
-                            (current.deviation > best.deviation) ? current : best)
-                        : null;
-                    
-                    // Find best option HIGHER than calculated dose
-                    const higherOptions = allOptions.filter(opt => opt.deviation > 0);
-                    const bestHigher = higherOptions.length > 0 
-                        ? higherOptions.reduce((best, current) => 
-                            (current.deviation < best.deviation) ? current : best)
-                        : null;
-                    
-                    tabletOptionsHtml = '<div style="margin-top: 15px; padding: 15px; background: #eeeef8; border-radius: 8px;">';
-                    tabletOptionsHtml += '<strong>💊 Available tablet options:</strong><br><br>';
-                    
-                    // Function to render one option
-                    function renderOption(option, isLower) {
-                        const deviation = option.deviation;
-                        
-                        let icon = '';
-                        let color = '';
-                        let note = '';
-                        
-                        if (Math.abs(deviation) < 5) {
-                            icon = '✅';
-                            color = 'color: #4caf50; font-weight: 600;';
-                            note = 'ACCEPTABLE';
-                        } else if (Math.abs(deviation) < 15) {
-                            icon = '⚠️';
-                            color = 'color: #ff9800; font-weight: 600;';
-                            note = isLower ? 'slightly lower' : 'slightly higher';
-                        } else {
-                            icon = '🔴';
-                            color = 'color: #f44336; font-weight: 600;';
-                            note = isLower ? 'DOSE TOO LOW' : 'DOSE TOO HIGH';
-                        }
-                        
-                        let html = `<div style="margin-bottom: 10px; padding: 10px; background: white; border-radius: 5px; border-left: 4px solid ${Math.abs(deviation) < 5 ? '#4caf50' : Math.abs(deviation) < 15 ? '#ff9800' : '#f44336'}">`;
-                        html += `${icon} <strong>${option.part} tablet(s)</strong> = ${option.actualMg.toFixed(1)} mg (${option.actualMgPerKg.toFixed(1)} mg/kg)<br>`;
-                        html += `<span style="${color}">Deviation: ${deviation > 0 ? '+' : ''}${deviation.toFixed(1)}% - ${note}</span>`;
-                        html += `</div>`;
-                        return html;
-                    }
-                    
-                                     // Show LOWER option (if exists)
-                    if (bestLower) {
-                        tabletOptionsHtml += '<div style="margin-bottom: 5px; font-size: 14px; color: #666;">Lower dose option:</div>';
-                        tabletOptionsHtml += renderOption(bestLower, true);
-                    } else {
-                        tabletOptionsHtml += '<div style="margin-bottom: 10px; padding: 10px; background: #fff3e0; border-radius: 5px;">';
-                        tabletOptionsHtml += '⚠️ <strong>No lower dose tablet option available</strong><br>';
-                        tabletOptionsHtml += 'Consider oral suspension or compounded formulation';
-                        tabletOptionsHtml += '</div>';
-                    }
-                    
-                    // Show HIGHER option (if exists)
-                    if (bestHigher) {
-                        tabletOptionsHtml += '<div style="margin-bottom: 5px; font-size: 14px; color: #666;">Higher dose option:</div>';
-                        tabletOptionsHtml += renderOption(bestHigher, false);
-                    } else {
-                        tabletOptionsHtml += '<div style="margin-bottom: 10px; padding: 10px; background: #fff3e0; border-radius: 5px;">';
-                        tabletOptionsHtml += '⚠️ <strong>Maximum tablet dose reached</strong><br>';
-                        tabletOptionsHtml += 'Consider: 1) Oral suspension, 2) Higher strength tablets (if available), 3) Consult senior clinician';
-                        tabletOptionsHtml += '</div>';
-                    }
-                    
-                    // Check if any option is within 15%
-                    const hasAcceptableOption = allOptions.some(opt => Math.abs(opt.deviation) < 15);
-                    
-if (!hasAcceptableOption && (bestLower || bestHigher)) {
-    tabletOptionsHtml += '<div style="margin-top: 10px; padding: 10px; background: #ffebee; border-radius: 5px;">';
-    tabletOptionsHtml += '🔴 <strong>Recommendation:</strong> ';
-    tabletOptionsHtml += 'Use the most appropriate dose in this clinical situation OR ';
-    tabletOptionsHtml += 'Consider alternative formulation (suspension) or consult senior clinician';
-    tabletOptionsHtml += '</div>';
+function render(){
+ document.documentElement.lang=L;
+ const set=(id,k)=>{$(id).textContent=t(k)};
+ set('t-title','title');set('t-sub','sub');set('tab-simple','simple');set('tab-det','det');
+ set('t-s1','s1');set('t-w','w');set('t-age','age');set('n1','next');
+ set('t-sd','sd');set('t-di','di');set('t-do','do');set('t-s3','s3');set('t-s4','s4');set('t-s5','s5');
+ set('t-mgkg','mgkg');set('t-load','load');set('t-mgkg2','mgkg2');set('t-days','days');
+ ['bd','bi','bo','b3','b4','b5'].forEach(i=>set(i,'back'));
+ set('nd','next');set('n3','next');set('n4','calc');set('again','again');
+ set('t-conc','conc');set('t-cmg','cmg');set('t-cml','cml');set('t-tab','tab');set('t-ctab','ctab');
+ set('f-susp','susp');set('f-tab','tabl');
+ $('mgkg').placeholder=t('mgkgph');
+ $('onceline').textContent=t('onceLine');
+ $('more').textContent=t('more');
+ $('legend').textContent=t('legend');
+ $('goDet').innerHTML=t('goDet')+'<button type="button" id="goBtn">'+t('goBtn')+' →</button>';
+ $('goBtn').onclick=()=>setMode('det');
+ const keep=$('age').value;$('age').innerHTML='';
+ [['6p','a6p'],['6w','a6w']].forEach(([v,k])=>{const o=document.createElement('option');o.value=v;o.textContent=t(k);$('age').appendChild(o)});
+ $('age').value=keep||'6p';
+ $('l-en').classList.toggle('on',L==='en');$('l-sw').classList.toggle('on',L==='sw');
+ if(D){
+  const r=D.range;
+  $('rangeline').innerHTML=D.name[L]+': <b>10–20 mg/kg</b> '+t('once')+' <span>('+nm(D.dependsOn)+')</span>';
+  fillForms();buildIndications();
+  if($('do').classList.contains('active'))buildOptions();
+  if($('s3').classList.contains('active'))buildDoseBox(true);
+  if($('s5').classList.contains('active'))showResult();
+ }
+ $('pyl').innerHTML=S.age==='6w'?'<div class="warn">'+t('pyl')+'</div>':'';
 }
-                    
-                    tabletOptionsHtml += '</div>';
-                } else {
-                    // Non-divisible tablet
-                    const tablets = finalDoseMg / strength;
-                    adminText = `${tablets.toFixed(2)} tablet(s) of ${calculation.concentration.strength} ${regimen.frequency}, ${regimen.duration}`;
-                    
-                    if (!calculation.concentration.divisible && tablets % 1 !== 0) {
-                        adminText += ' ⚠️ Note: This tablet should not be split - consider alternative formulation';
-                    }
-                }
-            }
-            
-            // Display results
-            displayResults({
-                patient: `Weight: ${calculation.weight} kg${calculation.ageGroup ? ', ' + formatAge(calculation.ageGroup) : ''}`,
-                drug: drugData.drugName,
-                indication: calculation.indication.condition,
-                regimen: regimen.name || 'Standard regimen',
-                dose: `${mgPerKg} mg/kg ${regimen.duration}`,
-                singleDose: `${finalDoseMg.toFixed(1)} mg`,
-                admin: adminText,
-                tabletOptions: tabletOptionsHtml,
-                source: regimen.source,
-                verified: selectedDrug.verified,
-                notes: drugData.importantNotes || [],
-                warning: regimen.warning || null
-            });
-            
-            goToStep(7);
-        }
-        
-        function formatAge(group) {
-            const labels = {
-                neonate: 'Neonate (0-28 days)',
-                infant: 'Infant (1-12 months)',
-                child: 'Child (1-12 years)',
-                adolescent: 'Adolescent (13-18 years)'
-            };
-            return labels[group] || '';
-        }
-        
-        // Display results
-        function displayResults(data) {
-            document.getElementById('result-patient').textContent = data.patient;
-            
-            let doseHtml = `<strong>Drug:</strong> ${data.drug}<br>`;
-            doseHtml += `<strong>Indication:</strong> ${data.indication}<br>`;
-            doseHtml += `<strong>Regimen:</strong> ${data.regimen}<br>`;
-            doseHtml += `<strong>Dose:</strong> ${data.dose}<br>`;
-            doseHtml += `<strong>Single Dose:</strong> ${data.singleDose}`;
-            
-            if (data.warning) {
-                doseHtml += `<br><div style="margin-top: 10px; padding: 10px; background: #ffebee; border-radius: 5px; color: #d32f2f;">`;
-                doseHtml += `<strong>⚠️ WARNING:</strong> ${data.warning}`;
-                doseHtml += `</div>`;
-            }
-            
-            document.getElementById('result-dose').innerHTML = doseHtml;
-            
-            document.getElementById('result-admin').textContent = data.admin;
-            
-            // Show tablet options if available
-            const tabletOptionsDiv = document.getElementById('tablet-options');
-            if (data.tabletOptions) {
-                tabletOptionsDiv.innerHTML = data.tabletOptions;
-                tabletOptionsDiv.style.display = 'block';
-            } else {
-                tabletOptionsDiv.style.display = 'none';
-            }
-            
-            // Important notes
-            const notesSection = document.getElementById('notes-section');
-            const notesList = document.getElementById('notes-list');
-            
-            if (data.notes.length > 0) {
-                notesSection.style.display = 'block';
-                notesList.innerHTML = data.notes.map(n => `<li>${n}</li>`).join('');
-            } else {
-                notesSection.style.display = 'none';
-            }
-            
-            const badge = data.verified 
-                ? '<span class="badge verified">🟢 VERIFIED</span>'
-                : '<span class="badge draft">🟡 DRAFT</span>';
-            
-            document.getElementById('result-source').innerHTML = `${badge}[${data.source}]`;
-            
-            // Populate More Information section
-            populateMoreInfo();
-        }
-        
-        // Populate More Information content
-        function populateMoreInfo() {
-            const content = document.getElementById('more-info-content');
-            
-            if (drugData.moreInformation) {
-                let html = '';
-                
-                // Bottle warning
-                if (drugData.moreInformation.bottleWarning) {
-                    const bw = drugData.moreInformation.bottleWarning;
-                    html += `<h3 style="color: #ff9800; margin-bottom: 15px;">${bw.title}</h3>`;
-                    html += `<p style="margin-bottom: 10px;"><strong>${bw.warning}</strong></p>`;
-                    html += `<p style="margin-bottom: 10px;">${bw.calculation}</p>`;
-                    html += `<p style="margin-bottom: 15px;">${bw.recommendation}</p>`;
-                }
-                
-                // Overdose warning (если есть, как у парацетамола)
-                if (drugData.moreInformation.overdoseWarning) {
-                    const od = drugData.moreInformation.overdoseWarning;
-                    html += `<h3 style="color: #ff9800; margin-top: 20px; margin-bottom: 15px;">${od.title}</h3>`;
-                    html += `<p style="margin-bottom: 15px;"><strong>${od.definition}</strong></p>`;
-                    
-                    od.management.forEach(item => {
-                        if (item.timing) {
-                            html += `<h4 style="color: #000c6c; margin-top: 20px; margin-bottom: 10px;">${item.timing}:</h4>`;
-                            html += '<ul style="margin-left: 20px; margin-bottom: 15px;">';
-                            item.actions.forEach(action => {
-                                html += `<li>${action}</li>`;
-                            });
-                            html += '</ul>';
-                        }
-                        
-                        if (item.antidote) {
-                            html += `<h4 style="color: #000c6c; margin-top: 20px; margin-bottom: 10px;">${item.antidote}:</h4>`;
-                            html += '<ul style="margin-left: 20px;">';
-                            item.dosing.forEach(dose => {
-                                html += `<li>${dose}</li>`;
-                            });
-                            html += '</ul>';
-                            
-                            if (item.administration) {
-                                html += `<p style="margin-top: 10px;"><strong>Administration:</strong> ${item.administration}</p>`;
-                            }
-                            
-                            if (item.notes) {
-                                html += '<p style="margin-top: 10px;"><strong>Notes:</strong></p><ul style="margin-left: 20px;">';
-                                item.notes.forEach(note => {
-                                    html += `<li>${note}</li>`;
-                                });
-                                html += '</ul>';
-                            }
-                            
-                            html += `<p style="margin-top: 10px; font-size: 12px; color: #000c6c;"><em>Source: ${item.source}</em></p>`;
-                        }
-                    });
-                }
-                
-                content.innerHTML = html || '<p>No additional information available for this medication.</p>';
-            } else {
-                content.innerHTML = '<p>No additional information available for this medication.</p>';
-            }
-        }
-        
-        // Reset calculator
-        function reset() {
-            calculation = {
-                indication: null,
-                regimen: null,
-                weight: null,
-                ageGroup: null,
-                formulation: null,
-                concentration: null
-            };
-            
-            document.getElementById('drug-select').value = '';
-            document.getElementById('drug-search').value = '';
-            document.getElementById('weight-input').value = '';
-            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
-            
-            // Hide More Information section
-            document.getElementById('more-info-section').style.display = 'none';
-            document.getElementById('btn-more-info').textContent = '📖 More Information';
-            
-            goToStep(1);
-        }
-    </script>
+function fillForms(){
+ const c=$('conc');const cur=c.value;c.innerHTML='';
+ D.formulations.suspension.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.note;c.appendChild(o)});
+ const o=document.createElement('option');o.value='custom';o.textContent=t('custom');c.appendChild(o);
+ if(cur)c.value=cur;
+ $('custom').style.display=c.value==='custom'?'block':'none';
+ const tb=$('tabmg');const ct=tb.value;tb.innerHTML='';
+ D.formulations.tablet.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.note;tb.appendChild(o)});
+ const oc=document.createElement('option');oc.value='custom';oc.textContent=t('custom');tb.appendChild(oc);
+ if(ct)tb.value=ct;
+ $('customtab').style.display=tb.value==='custom'?'block':'none';
+}
+function show(id){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+function setMode(m){
+ S.mode=m;
+ $('tab-simple').classList.toggle('on',m==='simple');$('tab-det').classList.toggle('on',m==='det');
+ $('tab-det').classList.remove('glow');
+ if(S.weight){S.age=$('age').value;$('pyl').innerHTML=S.age==='6w'?'<div class="warn">'+t('pyl')+'</div>':'';
+  if(m==='simple')show('sd');else show('di')}
+ else show('s1');
+}
+
+/* ---------- detailed ---------- */
+function buildIndications(){
+ const box=$('indlist');box.innerHTML='';
+ D.indications.forEach(ind=>{
+  const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+nm(ind.name)+'</b>';
+  b.onclick=()=>{S.ind=ind;buildOptions();show('do')};box.appendChild(b);
+ });
+}
+function srcTags(o){
+ return o.sources.map(s=>'<span class="src '+s.status+'">'+SRC[s.status]+(s.page?' · '+t('pg')+s.page:'')+'</span>').join('');
+}
+function buildOptions(){
+ const ind=S.ind;if(!ind)return;
+ const info=$('indinfo');
+ if(ind.info){info.style.display='block';info.textContent=nm(ind.info)}else info.style.display='none';
+ const box=$('optlist');box.innerHTML='';
+ ind.options.forEach(o=>{
+  const b=document.createElement('button');b.className='opt';
+  b.innerHTML='<b>'+nm(o.label)+'</b>'+srcTags(o)+(o.sources[0]&&o.sources[0].status==='draft'?'':'');
+  b.onclick=()=>{S.scheme=o;buildDoseBox();show('s3')};
+  box.appendChild(b);
+ });
+}
+function buildDoseBox(keep){
+ const s=S.scheme;if(!s)return;
+ const vals=keep?[...document.querySelectorAll('#dosebox input')].map(i=>i.value):null;
+ const box=$('dosebox');box.innerHTML='';
+ const head=document.createElement('div');head.className='info';
+ head.innerHTML='<b>'+nm(S.ind.name)+'</b><br>'+nm(s.label)+'<br>'+srcTags(s);box.appendChild(head);
+ if(s.warn){const w=document.createElement('div');w.className='warn';w.textContent=nm(s.warn);box.appendChild(w)}
+ if(s.bands||s.phases[0].fixedMg){
+  const d=document.createElement('div');d.className='hint';
+  d.textContent=s.bands?nm(s.note):(s.phases[0].fixedMg+' mg · '+(s.phases[0].days>1?s.phases[0].days+' '+t('days_'):t('single')));
+  box.appendChild(d);
+ }else{
+  s.phases.forEach((p,i)=>{
+   const lab=document.createElement('label');lab.className='l';
+   lab.textContent=t('dose')+(s.phases.length>1?' — '+(i===0?t('dayLbl')+' 1':t('dayLbl')+' 2–'+(1+p.days)):'');
+   const inp=document.createElement('input');inp.type='number';inp.step='0.5';inp.min='0.5';inp.inputMode='decimal';
+   inp.value=vals?vals[i]:p.mgkg;
+   box.appendChild(lab);box.appendChild(inp);
+  });
+  const o=document.createElement('div');o.className='dep';
+  o.textContent=t('once')+(s.phases[0].maxMg?' · max '+s.phases[0].maxMg+' mg':'')+(s.phases[0].days?' · '+s.phases.reduce((a,p)=>a+p.days,0)+' '+t('days_'):'');
+  box.appendChild(o);
+  if(s.note){const d=document.createElement('div');d.className='note';d.textContent=nm(s.note);box.appendChild(d)}
+ }
+}
+
+/* ---------- engine ---------- */
+function calcPhases(scheme,weight,mgkgList){
+ return scheme.phases.map((p,i)=>{
+  let mg,capped=false;
+  if(scheme.bands){const b=scheme.bands.find(b=>weight<=b.upTo);mg=b.mg!==undefined?b.mg:b.mgkg*weight}
+  else if(p.fixedMg){mg=p.fixedMg}
+  else{mg=mgkgList[i]*weight;if(p.maxMg&&mg>p.maxMg){mg=p.maxMg;capped=true}}
+  return {mg,days:p.days,capped,single:!!(scheme.bands||p.fixedMg)&&p.days===1||(p.days===1&&scheme.phases.length===1)};
+ });
+}
+function formulation(){
+ if(S.form==='tab'){const v=$('tabmg').value;if(v==='custom')return {type:'tab',mg:+$('ctab').value,split:0.5};const f=D.formulations.tablet[+v];return {type:'tab',mg:f.mg,split:f.split}}
+ const v=$('conc').value;
+ if(v==='custom')return {type:'susp',mg:+$('cmg').value,ml:+$('cml').value};
+ const f=D.formulations.suspension[+v];return {type:'susp',mg:f.mg,ml:f.ml};
+}
+function showResult(){
+ const w=S.weight,f=formulation();
+ const ph=calcPhases(S.scheme,w,S.mgkg);
+ let html='',warns='';
+ let totalMl=0,totalTab=0,haveTotal=true;
+ ph.forEach((p,i)=>{
+  let label=ph.length>1?(i===0?t('dayLbl')+' 1':(p.days?t('dayLbl')+' 2–'+(1+p.days):t('dayLbl')+' 2+')):'';
+  if(ph.length===1&&p.days===1)label=t('single');
+  else if(ph.length===1&&p.days)label=p.days+' '+t('days_')+' · '+t('once');
+  else if(ph.length===1)label=t('once');
+  let big,sub='';
+  const mg=r1(p.mg);
+  if(f.type==='susp'){
+   const ml=p.mg/f.mg*f.ml;
+   big=r1(ml)+' <span>'+t('ml')+'</span>';
+   sub=mg+' '+t('mg')+' · '+f.mg+' mg/'+f.ml+' ml';
+   if(p.days)totalMl+=ml*p.days;else haveTotal=false;
+  }else{
+   const n=Math.round(p.mg/f.mg/f.split)*f.split;
+   if(n<=0){big='—';sub=''}
+   else{big=n+' <span>'+t('split')+'</span>';sub=mg+' '+t('mg')+' → '+r1(n*f.mg)+' '+t('mg')+' ('+f.mg+' mg)'}
+   if(p.days)totalTab+=n*p.days;else haveTotal=false;
+  }
+  if(p.mg>500&&!p.single&&ph.length>=1&&!(S.scheme.phases[0].maxMg>500))warns+='<div class="warn">'+t('w_max')+'</div>';
+  html+='<div class="res"><div class="ph">'+label+'</div><div class="big">'+big+'</div><div class="sub">'+sub+'</div>'+(p.capped?'<div class="note">'+t('cap')+'</div>':'')+'</div>';
+ });
+ if(haveTotal&&ph.some(p=>p.days>1)){
+  html+='<div class="res"><div class="ph">'+t('courseMl')+'</div><div class="big">'+(f.type==='susp'?r1(totalMl)+' <span>'+t('ml')+'</span>':r1(totalTab)+' <span>'+t('split')+'</span>')+'</div></div>';
+ }
+ if(S.mode==='simple'&&S.mgkg.some(x=>x>20))warns='<div class="warn">'+t('w_hi')+'</div>'+warns;
+ if(S.mode==='simple'&&S.mgkg.some(x=>x>0&&x<10)&&!$('load').checked)warns=warns;
+ if(S.age==='6w')warns='<div class="warn">'+t('pyl')+'</div>'+warns;
+ $('warns').innerHTML=[...new Set(warns.split('</div>').filter(Boolean))].map(x=>x+'</div>').join('');
+ $('out').innerHTML=html;
+ $('more').style.display=S.mode==='simple'?'block':'none';
+}
+
+/* ---------- events ---------- */
+$('l-en').onclick=()=>{L='en';render()};$('l-sw').onclick=()=>{L='sw';render()};
+$('tab-simple').onclick=()=>setMode('simple');$('tab-det').onclick=()=>setMode('det');
+$('n1').onclick=()=>{
+ const w=parseFloat($('w').value.replace(',','.'));
+ if(!(w>=0.5&&w<=120)){$('e1').textContent=t('w_err');return}
+ $('e1').textContent='';S.weight=w;S.age=$('age').value;
+ $('pyl').innerHTML=S.age==='6w'?'<div class="warn">'+t('pyl')+'</div>':'';
+ if(S.mode==='simple')show('sd');else show('di');
+};
+$('load').onchange=()=>{$('mgkg2box').style.display=$('load').checked?'block':'none'};
+$('nd').onclick=()=>{
+ const a=parseFloat($('mgkg').value),b=parseFloat($('mgkg2').value),d=parseInt($('days').value)||null;
+ const loading=$('load').checked;
+ if(!(a>0)||(loading&&!(b>0))){$('ed').textContent=t('n_err');return}
+ $('ed').textContent='';
+ if(loading){
+  S.scheme={phases:[{days:1,mgkg:a},{days:d?Math.max(d-1,1):null,mgkg:b}]};S.mgkg=[a,b];
+ }else{
+  S.scheme={phases:[{days:d,mgkg:a}]};S.mgkg=[a];
+ }
+ S.back='sd';fillForms();show('s4');
+};
+$('n3').onclick=()=>{
+ const s=S.scheme;
+ if(!(s.bands||s.phases[0].fixedMg)){
+  const vals=[...document.querySelectorAll('#dosebox input')].map(i=>+i.value);
+  if(!vals.every(v=>v>0)){$('e3').textContent=t('n_err');return}
+  S.mgkg=vals;
+ }else S.mgkg=[];
+ $('e3').textContent='';S.back='s3';fillForms();show('s4');
+};
+$('bd').onclick=()=>show('s1');$('bi').onclick=()=>show('s1');
+$('bo').onclick=()=>show('di');$('b3').onclick=()=>show('do');
+$('b4').onclick=()=>show(S.back||'s1');$('b5').onclick=()=>show('s4');
+$('f-susp').onclick=()=>{S.form='susp';$('f-susp').classList.add('sel');$('f-tab').classList.remove('sel');$('suspbox').style.display='block';$('tabbox').style.display='none'};
+$('f-tab').onclick=()=>{S.form='tab';$('f-tab').classList.add('sel');$('f-susp').classList.remove('sel');$('suspbox').style.display='none';$('tabbox').style.display='block'};
+$('conc').onchange=()=>{$('custom').style.display=$('conc').value==='custom'?'block':'none'};
+$('tabmg').onchange=()=>{$('customtab').style.display=$('tabmg').value==='custom'?'block':'none'};
+$('n4').onclick=()=>{
+ const f=formulation();
+ if((f.type==='susp'&&!(f.mg>0&&f.ml>0))||(f.type==='tab'&&!(f.mg>0))){$('e4').textContent=t('c_err');return}
+ $('e4').textContent='';showResult();show('s5');
+};
+$('again').onclick=()=>{S.form='susp';$('w').value='';$('mgkg').value='';$('mgkg2').value='';$('days').value='';$('load').checked=false;$('mgkg2box').style.display='none';show('s1')};
+fetch('data/v2/azithromycin.json').then(r=>r.json()).then(j=>{D=j;render()}).catch(()=>{$('e1').textContent='Could not load data.'});
+render();
+setTimeout(()=>{if(S.mode==='simple')$('tab-det').classList.add('glow')},1200);
+</script>
 </body>
 </html>
