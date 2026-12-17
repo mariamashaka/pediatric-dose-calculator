@@ -55,6 +55,7 @@
 
 <div class="step" id="pE">
  <h2 id="t-pE"></h2>
+ <div id="pctx"></div>
  <div id="pwarns"></div>
  <div id="psum" class="give"></div>
  <div id="pout"></div>
@@ -63,13 +64,6 @@
 
 <!-- ===== DETAILED ===== -->
 <div class="step" id="di">
- <h2 id="t-s1"></h2>
- <div class="row">
-  <div><label class="l" for="dw" id="t-dw"></label><input type="number" id="dw" step="0.1" min="0.5" max="120" inputmode="decimal"></div>
-  <div><label class="l" for="dage" id="t-dage"></label><select id="dage"></select></div>
- </div>
- <div id="de1" class="err"></div>
- <div id="dpyl"></div>
  <h2 id="t-di"></h2>
  <div id="indlist"></div>
 </div>
@@ -89,29 +83,7 @@
  <div class="btns"><button class="btn s" id="b3"></button><button class="btn p" id="n3"></button></div>
 </div>
 
-<div class="step" id="s4">
- <h2 id="t-s4"></h2>
- <div class="row"><button class="opt sel" id="f-susp"></button><button class="opt" id="f-tab"></button></div>
- <div id="suspbox">
-  <label class="l" for="conc" id="t-conc"></label><select id="conc"></select>
-  <div id="custom" style="display:none"><div class="row"><div><label class="l" id="t-cmg"></label><input type="number" id="cmg" step="any" min="1"></div><div><label class="l" id="t-cml"></label><input type="number" id="cml" step="any" min="1" value="5"></div></div></div>
- </div>
- <div id="tabbox" style="display:none">
-  <label class="l" for="tabmg" id="t-tab"></label><select id="tabmg"></select>
-  <div id="customtab" style="display:none"><label class="l" id="t-ctab"></label><input type="number" id="ctab" step="any" min="1"></div>
- </div>
- <div id="e4" class="err"></div>
- <div class="btns"><button class="btn s" id="b4"></button><button class="btn p" id="n4"></button></div>
-</div>
-
-<div class="step" id="s5">
- <h2 id="t-s5"></h2>
- <div id="warns"></div>
- <div id="out"></div>
- <div class="btns"><button class="btn s" id="b5"></button><button class="btn p" id="again"></button></div>
-</div>
-
 </div></div>
-<script src="../js/calculator.js?v=7"></script>
+<script src="../js/calculator.js?v=8"></script>
 </body>
 </html>
