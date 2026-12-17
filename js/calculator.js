@@ -11,7 +11,7 @@ en:{title:'Pediatric Drug Calculator',sub:'',changeDrug:'← Drugs',simple:'Simp
  calc:'Calculate',again:'New calculation',ml:'ml',mg:'mg',days_:'days',dayLbl:'Day',
  dose:'Dose (mg/kg)',
  w_err:'Enter weight between 0.5 and 120 kg.',n_err:'Enter a dose in mg/kg.',c_err:'Enter the strength and the volume.',
- pyl:'Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis. Use only if needed. For neonates use the dose in the neonatal STG (azithromycin entry, p.243); these schemes are not for neonates.',
+ pyl:'Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis (CDC; Eberly 2015; AAP Red Book, draft). Use with caution and watch for vomiting after feeds. For neonates use the dose in the neonatal STG (azithromycin entry, p.243); these schemes are not for neonates.',
  goBtn:'Open Detailed',
  split:'tablet(s)',cap:'capped at the maximum for this scheme',single:'single dose',fixed:'fixed dose',
  courseMl:'Course total',bottle:'(Check that the bottle is enough for the full course)',courseTab:'Course total',
@@ -30,7 +30,7 @@ sw:{title:'Kikokotoo cha Dozi za Watoto',sub:'',changeDrug:'← Dawa',simple:'Ra
  calc:'Kokotoa',again:'Hesabu mpya',ml:'ml',mg:'mg',days_:'siku',dayLbl:'Siku',
  dose:'Dozi (mg/kg)',
  w_err:'Weka uzito kati ya kg 0.5 na 120.',n_err:'Weka dozi kwa mg/kg.',c_err:'Weka nguvu na ujazo.',
- pyl:'Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis. Tumia ikibidi tu. Kwa watoto wachanga tumia dozi ya mwongozo wa watoto wachanga (azithromycin, uk.243); mipango hii si ya watoto wachanga.',
+ pyl:'Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis (CDC; Eberly 2015; AAP Red Book, rasimu). Tumia kwa tahadhari na angalia kutapika baada ya kunyonya. Kwa watoto wachanga tumia dozi ya mwongozo wa watoto wachanga (azithromycin, uk.243); mipango hii si ya watoto wachanga.',
  goBtn:'Fungua Kina',
  split:'kidonge',cap:'imefikia kiwango cha juu cha mpango huu',single:'dozi moja',fixed:'dozi maalum',
  courseMl:'Jumla ya tiba',bottle:'(Hakikisha chupa inatosha kwa tiba nzima)',courseTab:'Jumla ya tiba',
@@ -275,6 +275,6 @@ $('n4').onclick=()=>{
  $('e4').textContent='';showResult();show('s5');
 };
 $('again').onclick=()=>{S.form='susp';$('dw').value='';show('di')};
-fetch('../data/v2/'+DRUG+'.json?v=6',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
+fetch('../data/v2/'+DRUG+'.json?v=7',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
 render();
 

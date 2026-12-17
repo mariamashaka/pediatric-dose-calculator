@@ -625,8 +625,8 @@
  },
  "warnings": {
   "young": {
-   "en": "Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis. Use only if needed. For neonates use the dose in the neonatal STG (azithromycin entry, p.243); these schemes are not for neonates.",
-   "sw": "Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis. Tumia ikibidi tu. Kwa watoto wachanga tumia dozi ya mwongozo wa watoto wachanga (azithromycin, uk.243); mipango hii si ya watoto wachanga."
+   "en": "Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis (CDC; Eberly 2015; AAP Red Book, draft). Use with caution and watch for vomiting after feeds. For neonates use the dose in the neonatal STG (azithromycin entry, p.243); these schemes are not for neonates.",
+   "sw": "Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis (CDC; Eberly 2015; AAP Red Book, rasimu). Tumia kwa tahadhari na angalia kutapika baada ya kunyonya. Kwa watoto wachanga tumia dozi ya mwongozo wa watoto wachanga (azithromycin, uk.243); mipango hii si ya watoto wachanga."
   }
  }
 }
