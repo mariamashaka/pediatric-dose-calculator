@@ -1,0 +1,33 @@
+[
+  {
+    "id": "azithromycin",
+    "name": "Azithromycin",
+    "page": "drugs/azithromycin.html",
+    "ready": true
+  },
+  {
+    "id": "paracetamol",
+    "name": "Paracetamol (Acetaminophen)",
+    "ready": false
+  },
+  {
+    "id": "erythromycin",
+    "name": "Erythromycin",
+    "ready": false
+  },
+  {
+    "id": "cefalexin",
+    "name": "Cefalexin (Cephalexin)",
+    "ready": false
+  },
+  {
+    "id": "cefadroxil",
+    "name": "Cefadroxil",
+    "ready": false
+  },
+  {
+    "id": "gentamicin",
+    "name": "Gentamicin",
+    "ready": false
+  }
+]

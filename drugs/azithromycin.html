@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azithromycin – Pediatric Drug Calculator</title>
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body data-drug="azithromycin">
+<div class="container">
+<header>
+ <div class="lang"><button id="l-en" class="on">EN</button><button id="l-sw">SW</button></div>
+ <h1 id="t-title"></h1><div class="subtitle" id="t-sub"></div>
+</header>
+<div class="tabs" id="tabs"><button class="tab on" id="tab-simple"></button><button class="tab" id="tab-det"></button></div>
+<div class="content">
+
+<!-- shared: child -->
+<div class="step active" id="s1">
+ <h2 id="t-s1"></h2>
+ <label class="l" for="w" id="t-w"></label>
+ <input type="number" id="w" step="0.1" min="0.5" max="120" inputmode="decimal">
+ <label class="l" for="age" id="t-age"></label>
+ <select id="age"></select>
+ <div id="e1" class="err"></div>
+ <div class="btns"><a class="btn s" id="bdrug" href="../index.html" style="text-decoration:none;text-align:center;display:block"></a><button class="btn p" id="n1"></button></div>
+</div>
+
+<!-- simple: dose -->
+<div class="step" id="sd">
+ <h2 id="t-sd"></h2>
+ <div id="pyl"></div>
+ <div class="rangeline" id="rangeline"></div>
+ <label class="l" for="mgkg" id="t-mgkg"></label>
+ <input type="number" id="mgkg" step="0.5" min="0.5" inputmode="decimal">
+ <label class="chk"><input type="checkbox" id="load"><span id="t-load"></span></label>
+ <div id="mgkg2box" style="display:none"><label class="l" for="mgkg2" id="t-mgkg2"></label><input type="number" id="mgkg2" step="0.5" min="0.5" inputmode="decimal"></div>
+ <label class="l" for="days" id="t-days"></label>
+ <input type="number" id="days" step="1" min="1" max="30" inputmode="numeric">
+ <div class="dep" id="onceline"></div>
+ <div id="ed" class="err"></div>
+ <div class="hint" id="goDet"></div>
+ <div class="btns"><button class="btn s" id="bd"></button><button class="btn p" id="nd"></button></div>
+</div>
+
+<!-- detailed: indication -->
+<div class="step" id="di">
+ <h2 id="t-di"></h2>
+ <div id="indlist"></div>
+ <div class="btns"><button class="btn s" id="bi"></button></div>
+</div>
+
+<!-- detailed: options -->
+<div class="step" id="do">
+ <h2 id="t-do"></h2>
+ <div class="info" id="indinfo" style="display:none"></div>
+ <div id="optlist"></div>
+ <div class="legend" id="legend"></div>
+ <div class="btns"><button class="btn s" id="bo"></button></div>
+</div>
+
+<!-- detailed: dose -->
+<div class="step" id="s3">
+ <h2 id="t-s3"></h2>
+ <div id="dosebox"></div>
+ <div id="e3" class="err"></div>
+ <div class="btns"><button class="btn s" id="b3"></button><button class="btn p" id="n3"></button></div>
+</div>
+
+<!-- form -->
+<div class="step" id="s4">
+ <h2 id="t-s4"></h2>
+ <div class="row"><button class="opt sel" id="f-susp"></button><button class="opt" id="f-tab"></button></div>
+ <div id="suspbox">
+  <label class="l" for="conc" id="t-conc"></label><select id="conc"></select>
+  <div id="custom" style="display:none"><div class="row"><div><label class="l" id="t-cmg"></label><input type="number" id="cmg" step="any" min="1"></div><div><label class="l" id="t-cml"></label><input type="number" id="cml" step="any" min="1" value="5"></div></div></div>
+ </div>
+ <div id="tabbox" style="display:none">
+  <label class="l" for="tabmg" id="t-tab"></label><select id="tabmg"></select>
+  <div id="customtab" style="display:none"><label class="l" id="t-ctab"></label><input type="number" id="ctab" step="any" min="1"></div>
+ </div>
+ <div id="e4" class="err"></div>
+ <div class="btns"><button class="btn s" id="b4"></button><button class="btn p" id="n4"></button></div>
+</div>
+
+<!-- result -->
+<div class="step" id="s5">
+ <h2 id="t-s5"></h2>
+ <div id="warns"></div>
+ <div id="out"></div>
+ <div class="hint" id="more"></div>
+ <div class="btns"><button class="btn s" id="b5"></button><button class="btn p" id="again"></button></div>
+</div>
+
+</div></div>
+<script src="../js/calculator.js"></script>
+</body>
+</html>
