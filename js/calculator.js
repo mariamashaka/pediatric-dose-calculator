@@ -14,7 +14,7 @@ en:{title:'Pediatric Drug Calculator',sub:'',changeDrug:'← Drugs',simple:'Simp
  pyl:'Under 6 weeks: azithromycin may increase the risk of infantile pyloric stenosis. Use only if needed; there is no azithromycin scheme in the neonatal STG.',
  goBtn:'Open Detailed',
  split:'tablet(s)',cap:'capped at the maximum for this scheme',single:'single dose',fixed:'fixed dose',
- courseMl:'Course total',courseTab:'Course total',
+ courseMl:'Course total',bottle:'(Check that the bottle is enough for the full course)',courseTab:'Course total',
  w_hi:'Above the usual {lo}–{hi} mg/kg range. Check the dose.',w_max:'Above {max} mg per dose. A maximum of {max} mg is usual; 1 g only in single-dose schemes.',
  legend:'STG 2026 = national STG-NEMLIT 7th edition (main source). STG 2017 = Children and Adolescents (not proofread: check). WHO = Pocket Book. Draft = from outside the project files, to be confirmed.',
  pg:'p.',noPage:'',fixedDose:'fixed dose'},
@@ -33,7 +33,7 @@ sw:{title:'Kikokotoo cha Dozi za Watoto',sub:'',changeDrug:'← Dawa',simple:'Ra
  pyl:'Chini ya wiki 6: azithromycin inaweza kuongeza hatari ya pyloric stenosis. Tumia ikibidi tu; mwongozo wa watoto wachanga hauna mpango wa azithromycin.',
  goBtn:'Fungua Kina',
  split:'kidonge',cap:'imefikia kiwango cha juu cha mpango huu',single:'dozi moja',fixed:'dozi maalum',
- courseMl:'Jumla ya tiba',courseTab:'Jumla ya tiba',
+ courseMl:'Jumla ya tiba',bottle:'(Hakikisha chupa inatosha kwa tiba nzima)',courseTab:'Jumla ya tiba',
  w_hi:'Juu ya kiwango cha kawaida cha {lo}–{hi} mg/kg. Angalia dozi.',w_max:'Zaidi ya {max} mg kwa dozi. Kiwango cha juu cha kawaida ni {max} mg; 1 g kwa dozi moja tu.',
  legend:'STG 2026 = STG-NEMLIT toleo la 7 (chanzo kikuu). STG 2017 = Watoto na Vijana (haikuhakikiwa vizuri: angalia). WHO = Pocket Book. Rasimu = kutoka nje ya mafaili ya mradi, kuthibitishwa.',
  pg:'uk.',noPage:'',fixedDose:'dozi maalum'}
@@ -225,7 +225,7 @@ function showResult(){
   html+='<div class="res"><div class="ph">'+label+'</div><div class="big">'+big+'</div><div class="sub">'+sub+'</div>'+(p.capped?'<div class="note">'+t('cap')+'</div>':'')+(simple?'<div class="formula">'+formula+'</div>':'')+'</div>';
  });
  if(haveTotal&&ph.some(p=>p.days>1)){
-  html+='<div class="res"><div class="ph">'+t('courseMl')+'</div><div class="big">'+(f.type==='susp'?r1(totalMl)+' <span>'+t('ml')+'</span>':r1(totalTab)+' <span>'+t('split')+'</span>')+'</div></div>';
+  html+='<div class="res"><div class="ph">'+t('courseMl')+'</div><div class="big">'+(f.type==='susp'?r1(totalMl)+' <span>'+t('ml')+'</span>':r1(totalTab)+' <span>'+t('split')+'</span>')+'</div>'+(f.type==='susp'?'<div class="note">'+t('bottle')+'</div>':'')+'</div>';
  }
  if(S.age==='6w')warns='<div class="warn">'+pyl()+'</div>'+warns;
  const W=[...new Set(warns.split('</div>').filter(Boolean))].map(x=>x+'</div>').join('');
@@ -275,6 +275,6 @@ $('n4').onclick=()=>{
  $('e4').textContent='';showResult();show('s5');
 };
 $('again').onclick=()=>{S.form='susp';$('dw').value='';show('di')};
-fetch('../data/v2/'+DRUG+'.json?v=3',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
+fetch('../data/v2/'+DRUG+'.json?v=5',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
 render();
 
