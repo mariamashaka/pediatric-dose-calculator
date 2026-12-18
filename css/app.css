@@ -57,3 +57,19 @@ a.opt{text-decoration:none}
 .pts{margin:0 0 14px 20px;padding:0}.pts li{margin-bottom:9px;line-height:1.45}
 .give{background:#eeeef8;border:2px solid #000c6c;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:17px;line-height:1.5}
 .res .formula{font-size:14px;color:#5a5a70;margin-top:6px}
+
+.src.bnfc{background:#e3eef3;color:#0d4a6b}
+.src.fda{background:#ece6f3;color:#4a2a6b}
+.src.sp{background:#e8efe0;color:#3a5a1a}
+details.blk{background:#fff;border:2px solid #d9d2c6;border-radius:8px;margin-bottom:8px}
+details.blk[open]{border-color:#000c6c}
+details.blk summary{padding:12px 14px;font-weight:700;font-size:16px;cursor:pointer;list-style:none;color:#000c6c;display:flex;justify-content:space-between;gap:10px}
+details.blk summary::-webkit-details-marker{display:none}
+details.blk summary::after{content:'+';font-size:20px;line-height:1;color:#b4491c}
+details.blk[open] summary::after{content:'\2212'}
+.blkbody{padding:0 14px 12px;font-size:15px;line-height:1.5}
+.blkbody ul{margin:4px 0 8px 20px}.blkbody li{margin-bottom:4px}.blkbody p{margin:6px 0}
+.blkbody .srcs{margin-top:6px}
+.treat{border:3px solid #b4491c;background:#fff6f0;border-radius:12px;padding:14px;margin-top:16px}
+.treat h2{margin-bottom:4px}
+.treathint{color:#b4491c;font-weight:700;font-size:15px;margin-bottom:12px}

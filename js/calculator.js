@@ -16,7 +16,8 @@ en:{title:'Pediatric Drug Calculator',sub:'',changeDrug:'← Drugs',simple:'Simp
  split:'tablet(s)',cap:'capped at the maximum for this scheme',single:'single dose',fixed:'fixed dose',
  courseMl:'Course total',bottle:'(Check that the bottle is enough for the full course)',courseTab:'Course total',
  w_hi:'Above the usual {lo}–{hi} mg/kg range. Check the dose.',w_max:'Above {max} mg per dose. A maximum of {max} mg is usual; 1 g only in single-dose schemes.',
- legend:'STG 2026 = national STG-NEMLIT 7th edition (main source). STG 2017 = Children and Adolescents (not proofread: check). WHO = Pocket Book. Draft = from outside the project files, to be confirmed.',
+ legend:'STG 2026 = national STG-NEMLIT 7th edition (main source). STG 2017 = Children and Adolescents (not proofread: check). WHO = Pocket Book. BNFc = British National Formulary for Children 2022-2023. FDA label = Zithromax label (Pfizer). Draft = not yet confirmed.',
+ treat:'Tap one to calculate the dose',
  pg:'p.',noPage:'',fixedDose:'fixed dose'},
 sw:{title:'Kikokotoo cha Dozi za Watoto',sub:'',changeDrug:'← Dawa',simple:'Rahisi',det:'Kina',
  s1:'Mtoto',w:'Uzito (kg)',age:'Umri',a6w:'Chini ya wiki 6',a6p:'Wiki 6 na zaidi',
@@ -35,10 +36,11 @@ sw:{title:'Kikokotoo cha Dozi za Watoto',sub:'',changeDrug:'← Dawa',simple:'Ra
  split:'kidonge',cap:'imefikia kiwango cha juu cha mpango huu',single:'dozi moja',fixed:'dozi maalum',
  courseMl:'Jumla ya tiba',bottle:'(Hakikisha chupa inatosha kwa tiba nzima)',courseTab:'Jumla ya tiba',
  w_hi:'Juu ya kiwango cha kawaida cha {lo}–{hi} mg/kg. Angalia dozi.',w_max:'Zaidi ya {max} mg kwa dozi. Kiwango cha juu cha kawaida ni {max} mg; 1 g kwa dozi moja tu.',
- legend:'STG 2026 = STG-NEMLIT toleo la 7 (chanzo kikuu). STG 2017 = Watoto na Vijana (haikuhakikiwa vizuri: angalia). WHO = Pocket Book. Rasimu = kutoka nje ya mafaili ya mradi, kuthibitishwa.',
+ legend:'STG 2026 = STG-NEMLIT toleo la 7 (chanzo kikuu). STG 2017 = Watoto na Vijana (haikuhakikiwa vizuri: angalia). WHO = Pocket Book. BNFc = British National Formulary for Children 2022-2023. FDA label = lebo ya Zithromax (Pfizer). Rasimu = bado haijathibitishwa.',
+ treat:'Bonyeza moja ili kukokotoa dozi',
  pg:'uk.',noPage:'',fixedDose:'dozi maalum'}
 };
-const SRC={stg2026:'STG 2026',stg2017:'STG 2017',who:'WHO',draft:'Draft'};
+const SRC={stg2026:'STG 2026',stg2017:'STG 2017',who:'WHO',bnfc:'BNFc',fda:'FDA label',sp:'StatPearls',draft:'Draft'};
 let L='en';try{L=localStorage.getItem('lang')==='sw'?'sw':'en'}catch(e){}
 let D=null,S={mode:'simple',form:'susp'};
 const DRUG=document.body.dataset.drug;
@@ -72,7 +74,7 @@ function render(){
   D.simple.presets.forEach(p=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+nm(p.label)+'</b>';
    b.onclick=()=>{S.scheme={phases:p.phases};S.mgkg=p.phases.map(x=>x.mgkg);show('pB')};pr.appendChild(b)});
   if($('pC').classList.contains('active'))buildStrengths();
-  buildIndications();
+  buildIndications();buildBlocks();
   if($('do').classList.contains('active'))buildOptions();
   if($('s3').classList.contains('active'))buildDoseBox(true);
   if($('pE').classList.contains('active'))showResult();
@@ -112,8 +114,19 @@ function buildIndications(){
   b.onclick=()=>{S.ind=ind;buildOptions();show('do')};box.appendChild(b);
  });
 }
+function buildBlocks(){
+ const box=$('blocks');box.innerHTML='';
+ const bl=(D.info&&D.info.blocks)||[];
+ bl.forEach(b=>{
+  const d=document.createElement('details');d.className='blk';
+  const sm=document.createElement('summary');sm.textContent=nm(b.title);d.appendChild(sm);
+  const body=document.createElement('div');body.className='blkbody';
+  body.innerHTML=nm(b.html)+'<div class="srcs">'+srcTags(b)+'</div>';d.appendChild(body);box.appendChild(d);
+ });
+ $('t-treat').textContent=t('treat');
+}
 function srcTags(o){
- return o.sources.map(s=>'<span class="src '+s.status+'">'+SRC[s.status]+(s.page?' · '+t('pg')+s.page:'')+'</span>').join('');
+ return (o.sources||[]).map(s=>'<span class="src '+s.status+'">'+SRC[s.status]+(s.page?' · '+t('pg')+s.page:'')+'</span>').join('');
 }
 function buildOptions(){
  const ind=S.ind;if(!ind)return;
@@ -207,6 +220,7 @@ function showResult(){
  if(haveTotal&&ph.some(p=>p.days>1)){
   html+='<div class="res"><div class="ph">'+t('courseMl')+'</div><div class="big">'+(f.type==='susp'?r1(totalMl)+' <span>'+t('ml')+'</span>':r1(totalTab)+' <span>'+t('split')+'</span>')+'</div>'+(f.type==='susp'?'<div class="note">'+t('bottle')+'</div>':'')+'</div>';
  }
+ if(S.mode==='det'&&S.scheme&&S.scheme.warn)warns='<div class="warn">'+nm(S.scheme.warn)+'</div>'+warns;
  if(S.age==='6w')warns='<div class="warn">'+pyl()+'</div>'+warns;
  const W=[...new Set(warns.split('</div>').filter(Boolean))].map(x=>x+'</div>').join('');
  {
@@ -245,6 +259,6 @@ $('n3').onclick=()=>{
  $('e3').textContent='';show('pB');
 };
 $('bo').onclick=()=>show('di');$('b3').onclick=()=>show('do');
-fetch('../data/v2/'+DRUG+'.json?v=9',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
+fetch('../data/v2/'+DRUG+'.json?v=10',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(e=>{$('pts').innerHTML='<li>Could not load data: '+(e&&e.message||e)+'. Reload the page (hold refresh).</li>'});
 render();
 

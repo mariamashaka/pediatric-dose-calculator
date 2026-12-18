@@ -31,6 +31,86 @@
  },
  "indications": [
   {
+   "id": "resp",
+   "name": {
+    "en": "Respiratory infections, otitis media, skin and soft-tissue infections",
+    "sw": "Maambukizi ya njia ya hewa, sikio la kati, ngozi na tishu laini"
+   },
+   "info": {
+    "en": "BNFc, age 6 months to 17 years. For a specific organism see the other conditions in this list.",
+    "sw": "BNFc, umri miezi 6 hadi miaka 17. Kwa vimelea maalum tazama hali nyingine kwenye orodha hii."
+   },
+   "options": [
+    {
+     "id": "resp_bnfc",
+     "label": {
+      "en": "10 mg/kg once daily, 3 days (max 500 mg per dose)",
+      "sw": "10 mg/kg mara moja kwa siku, siku 3 (juu 500 mg kwa dozi)"
+     },
+     "phases": [
+      {
+       "days": 3,
+       "mgkg": 10,
+       "maxMg": 500
+      }
+     ],
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ]
+    },
+    {
+     "id": "resp_bnfc_w",
+     "label": {
+      "en": "By weight, 15 kg and above: 200 / 300 / 400 / 500 mg once daily, 3 days",
+      "sw": "Kulingana na uzito, kg 15 na zaidi: 200 / 300 / 400 / 500 mg mara moja kwa siku, siku 3"
+     },
+     "bands": [
+      {
+       "upTo": 25.99,
+       "mg": 200
+      },
+      {
+       "upTo": 35.99,
+       "mg": 300
+      },
+      {
+       "upTo": 45.99,
+       "mg": 400
+      },
+      {
+       "upTo": 999,
+       "mg": 500
+      }
+     ],
+     "phases": [
+      {
+       "days": 3
+      }
+     ],
+     "note": {
+      "en": "15-25 kg: 200 mg; 26-35 kg: 300 mg; 36-45 kg: 400 mg; 46 kg and above: 500 mg.",
+      "sw": "Kg 15-25: 200 mg; kg 26-35: 300 mg; kg 36-45: 400 mg; kg 46 na zaidi: 500 mg."
+     },
+     "minWeightKg": 15,
+     "belowMinWarn": {
+      "en": "Under 15 kg: BNFc gives no weight band. Use the 10 mg/kg scheme.",
+      "sw": "Chini ya kg 15: BNFc haina kiwango cha uzito. Tumia mpango wa 10 mg/kg."
+     },
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "tonsillitis",
    "name": {
     "en": "Pharyngotonsillitis",
@@ -257,6 +337,28 @@
       }
      ],
      "q": "Q07"
+    },
+    {
+     "id": "ty_bnfc",
+     "label": {
+      "en": "Mild to moderate, multi-drug resistant: 10 mg/kg once daily, 7 days (max 500 mg)",
+      "sw": "Wastani hadi nyepesi, sugu kwa dawa nyingi: 10 mg/kg mara moja kwa siku, siku 7 (juu 500 mg)"
+     },
+     "phases": [
+      {
+       "days": 7,
+       "mgkg": 10,
+       "maxMg": 500
+      }
+     ],
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ],
+     "q": "Q07"
     }
    ]
   },
@@ -448,6 +550,64 @@
    ]
   },
   {
+   "id": "gas",
+   "name": {
+    "en": "Prevention of invasive group A streptococcus (penicillin allergy)",
+    "sw": "Kuzuia streptococcus kundi A kali (mzio wa penicillin)"
+   },
+   "options": [
+    {
+     "id": "gas_bnfc_c",
+     "label": {
+      "en": "6 months to 11 years: 12 mg/kg once daily, 5 days (max 500 mg)",
+      "sw": "Miezi 6 hadi miaka 11: 12 mg/kg mara moja kwa siku, siku 5 (juu 500 mg)"
+     },
+     "phases": [
+      {
+       "days": 5,
+       "mgkg": 12,
+       "maxMg": 500
+      }
+     ],
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ],
+     "warn": {
+      "en": "For prevention of a secondary case in a person allergic to penicillin. Not the usual treatment of tonsillitis.",
+      "sw": "Kwa kuzuia kesi ya pili kwa mtu mwenye mzio wa penicillin. Si tiba ya kawaida ya tonsillitis."
+     }
+    },
+    {
+     "id": "gas_bnfc_a",
+     "label": {
+      "en": "12 to 17 years: 500 mg once daily, 5 days",
+      "sw": "Miaka 12 hadi 17: 500 mg mara moja kwa siku, siku 5"
+     },
+     "phases": [
+      {
+       "days": 5,
+       "fixedMg": 500
+      }
+     ],
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ],
+     "warn": {
+      "en": "Age 12 to 17 years only. Check the child's age.",
+      "sw": "Umri miaka 12 hadi 17 tu. Angalia umri wa mtoto."
+     }
+    }
+   ]
+  },
+  {
    "id": "acs",
    "name": {
     "en": "Acute chest syndrome (sickle cell), above 5 years",
@@ -546,6 +706,176 @@
       "sw": "Chini ya kg 45: g 1 ni dozi ya mtu mzima. Kwa watoto angalia mpango kulingana na uzito (chanzo kinathibitishwa)."
      },
      "q": "Q03"
+    },
+    {
+     "id": "sti_cl",
+     "label": {
+      "en": "Chlamydia, non-gonococcal urethritis, 12 to 17 years: 1 g single dose",
+      "sw": "Klamidia, urethritis isiyo ya kisonono, miaka 12 hadi 17: g 1 dozi moja"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "fixedMg": 1000
+      }
+     ],
+     "warn": {
+      "en": "Age check: this scheme is for the age shown. Under 12 years BNFc advises erythromycin for 14 days for genital chlamydia, and ceftriaxone for gonorrhoea. Check the child's age.",
+      "sw": "Angalia umri: mpango huu ni kwa umri ulioonyeshwa. Chini ya miaka 12 BNFc inashauri erythromycin kwa siku 14 kwa klamidia, na ceftriaxone kwa kisonono. Angalia umri wa mtoto."
+     },
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ],
+     "q": "Q03"
+    },
+    {
+     "id": "sti_go1",
+     "label": {
+      "en": "Gonorrhoea, 13 to 15 years: 1 g single dose, with other antibiotics",
+      "sw": "Kisonono, miaka 13 hadi 15: g 1 dozi moja, pamoja na antibiotiki nyingine"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "fixedMg": 1000
+      }
+     ],
+     "warn": {
+      "en": "Age check: this scheme is for the age shown. Under 12 years BNFc advises erythromycin for 14 days for genital chlamydia, and ceftriaxone for gonorrhoea. Check the child's age.",
+      "sw": "Angalia umri: mpango huu ni kwa umri ulioonyeshwa. Chini ya miaka 12 BNFc inashauri erythromycin kwa siku 14 kwa klamidia, na ceftriaxone kwa kisonono. Angalia umri wa mtoto."
+     },
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ],
+     "q": "Q03"
+    },
+    {
+     "id": "sti_go2",
+     "label": {
+      "en": "Gonorrhoea, 13 to 15 years: 2 g single dose, alone",
+      "sw": "Kisonono, miaka 13 hadi 15: g 2 dozi moja, peke yake"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "fixedMg": 2000
+      }
+     ],
+     "warn": {
+      "en": "Age check: this scheme is for the age shown. Under 12 years BNFc advises erythromycin for 14 days for genital chlamydia, and ceftriaxone for gonorrhoea. Check the child's age.",
+      "sw": "Angalia umri: mpango huu ni kwa umri ulioonyeshwa. Chini ya miaka 12 BNFc inashauri erythromycin kwa siku 14 kwa klamidia, na ceftriaxone kwa kisonono. Angalia umri wa mtoto."
+     },
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ],
+     "q": "Q03"
+    },
+    {
+     "id": "sti_go3",
+     "label": {
+      "en": "Gonorrhoea, 16 to 17 years: 2 g single dose",
+      "sw": "Kisonono, miaka 16 hadi 17: g 2 dozi moja"
+     },
+     "phases": [
+      {
+       "days": 1,
+       "fixedMg": 2000
+      }
+     ],
+     "warn": {
+      "en": "Age check: this scheme is for the age shown. Under 12 years BNFc advises erythromycin for 14 days for genital chlamydia, and ceftriaxone for gonorrhoea. Check the child's age.",
+      "sw": "Angalia umri: mpango huu ni kwa umri ulioonyeshwa. Chini ya miaka 12 BNFc inashauri erythromycin kwa siku 14 kwa klamidia, na ceftriaxone kwa kisonono. Angalia umri wa mtoto."
+     },
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ],
+     "q": "Q03"
+    }
+   ]
+  },
+  {
+   "id": "lyme",
+   "name": {
+    "en": "Lyme disease (expert advice)",
+    "sw": "Ugonjwa wa Lyme (ushauri wa mtaalamu)"
+   },
+   "info": {
+    "en": "BNFc: give on expert advice.",
+    "sw": "BNFc: toa kwa ushauri wa mtaalamu."
+   },
+   "options": [
+    {
+     "id": "lyme_c",
+     "label": {
+      "en": "1 month to 11 years: 10 mg/kg (up to 51 kg) or 500 mg (51 kg and above), once daily, 17 days",
+      "sw": "Mwezi 1 hadi miaka 11: 10 mg/kg (hadi kg 51) au 500 mg (kg 51 na zaidi), mara moja kwa siku, siku 17"
+     },
+     "bands": [
+      {
+       "upTo": 50.99,
+       "mgkg": 10
+      },
+      {
+       "upTo": 999,
+       "mg": 500
+      }
+     ],
+     "phases": [
+      {
+       "days": 17
+      }
+     ],
+     "note": {
+      "en": "Up to 51 kg: 10 mg/kg. 51 kg and above: 500 mg.",
+      "sw": "Hadi kg 51: 10 mg/kg. Kg 51 na zaidi: 500 mg."
+     },
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ]
+    },
+    {
+     "id": "lyme_a",
+     "label": {
+      "en": "12 to 17 years: 500 mg once daily, 17 days",
+      "sw": "Miaka 12 hadi 17: 500 mg mara moja kwa siku, siku 17"
+     },
+     "phases": [
+      {
+       "days": 17,
+       "fixedMg": 500
+      }
+     ],
+     "sources": [
+      {
+       "name": "BNFc 2022-2023 (British National Formulary for Children)",
+       "status": "bnfc",
+       "page": "374"
+      }
+     ],
+     "warn": {
+      "en": "Age 12 to 17 years only. Check the child's age.",
+      "sw": "Umri miaka 12 hadi 17 tu. Angalia umri wa mtoto."
+     }
     }
    ]
   }
@@ -660,7 +990,7 @@
   {
    "id": "Q03",
    "where": "sti_stg",
-   "q": "STI in children under 45 kg: weight-based azithromycin dose has no source yet (CDC uses erythromycin or ceftriaxone for under 45 kg). Ask Maria what she gives and from where; check WHO STI guideline and STG 2017 STI section."
+   "q": "STI in children: BNFc gives azithromycin 1 g only from age 12 (chlamydia) and 13-15 y gonorrhoea; under 12 y it advises erythromycin x14 d (chlamydia) and ceftriaxone (gonorrhoea). Our STG scheme cuts at 45 kg, BNFc at age. App has no age-in-years field: only a warning. Decide: add an age field, or keep weight cut. Ask Maria what she gives to an 8-year-old girl with gonorrhoea."
   },
   {
    "id": "Q04",
@@ -690,7 +1020,7 @@
   {
    "id": "Q09",
    "where": "simple.presets",
-   "q": "Simple buttons cap each dose at 500 mg (250 mg for the 5 mg/kg step). Confirm the cap, especially for the 20 mg/kg x5 d button."
+   "q": "BNFc: max 500 mg per dose for 10 mg/kg and 12 mg/kg schemes (3 and 5 days). BNFc has no 20 mg/kg x5 d scheme: the Simple button 20 mg/kg x5 d with a 500 mg cap is not in BNFc. Confirm."
   },
   {
    "id": "Q10",
@@ -701,6 +1031,267 @@
    "id": "Q11",
    "where": "sources with status draft",
    "q": "Draft sources (AAP, US label, CDC, MSF, AAP Red Book) are from outside the project files; confirm against the originals."
+  },
+  {
+   "id": "Q12",
+   "where": "BNFc cystic fibrosis",
+   "q": "Not added: CF infection (10 mg/kg x3 d, repeat after 1 week) and chronic Pseudomonas in CF (250 or 500 mg three times a week). Engine has no weekly schedules. Add later if needed."
+  },
+  {
+   "id": "Q13",
+   "where": "info.blocks max",
+   "q": "Total-course dose cap (about 1500 mg / 30 mg/kg per US label) not in BNFc; not added. Decide if shown."
+  },
+  {
+   "id": "Q14",
+   "where": "info.blocks cov",
+   "q": "Diagnoses in brackets (coverage) are from general knowledge, not from a source. Confirm against FDA label indications section. Order of organisms is a grouping, not ranked sensitivity (no source). No \"not covered\" list yet: needs Katzung or Med-Learn."
+  },
+  {
+   "id": "Q15",
+   "where": "info.blocks mech",
+   "q": "Mechanism text from StatPearls/PMC; Maria is discussing the final text in another chat and will draw the picture."
+  },
+  {
+   "id": "Q16",
+   "where": "info.blocks int",
+   "q": "Check BNFc Table 9 p.962 (QT) and artemether-lumefantrine / antimalarials / antiretrovirals before approval. Maria: macrolide-QT with malaria drugs matters in Tanzania."
+  },
+  {
+   "id": "Q17",
+   "where": "BNFc edition",
+   "q": "BNFc file is 2022-2023 (azithromycin entry dated 26-Oct-2021). Check a newer edition or the online BNFc."
+  },
+  {
+   "id": "Q18",
+   "where": "resp_bnfc, gas_bnfc, lyme",
+   "q": "New BNFc schemes added to Detailed (respiratory/otitis/skin, GAS prevention, typhoid MDR, STI by age, Lyme). Maria to confirm placement and wording; Swahili texts to be checked."
   }
- ]
+ ],
+ "info": {
+  "blocks": [
+   {
+    "id": "class",
+    "title": {
+     "en": "Drug group",
+     "sw": "Kundi la dawa"
+    },
+    "html": {
+     "en": "<p>Macrolide antibiotic.</p><ul><li>Slightly less active than erythromycin against Gram-positive bacteria.</li><li>More active than erythromycin against some Gram-negative bacteria, including <i>H. influenzae</i>.</li></ul>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "373-374"
+     }
+    ]
+   },
+   {
+    "id": "mech",
+    "title": {
+     "en": "How it works",
+     "sw": "Jinsi inavyofanya kazi"
+    },
+    "html": {
+     "en": "<p>Azithromycin binds to the 50S part of the bacterial ribosome. This blocks protein synthesis, and the bacteria stop growing.</p>"
+    },
+    "sources": [
+     {
+      "name": "StatPearls (NCBI)",
+      "status": "sp"
+     },
+     {
+      "name": "Draft",
+      "status": "draft"
+     }
+    ]
+   },
+   {
+    "id": "cov",
+    "title": {
+     "en": "What it covers (organisms)",
+     "sw": "Inashughulikia vimelea gani"
+    },
+    "html": {
+     "en": "<p><b>Covers</b> (diagnosis in brackets)</p><ul><li><i>Mycoplasma pneumoniae</i> (atypical pneumonia)</li><li><i>Chlamydia pneumoniae</i> (pneumonia)</li><li><i>Chlamydia trachomatis</i> (genital chlamydia, trachoma)</li><li><i>Haemophilus influenzae</i> (otitis media, sinusitis, pneumonia)</li><li><i>Moraxella catarrhalis</i> (otitis media, sinusitis)</li><li><i>Streptococcus pyogenes</i> (tonsillitis, skin infections)</li><li><i>Streptococcus pneumoniae</i> (pneumonia, otitis media)</li><li><i>Streptococcus agalactiae</i> (group B streptococcus)</li><li><i>Haemophilus ducreyi</i> (chancroid)</li><li><i>Neisseria gonorrhoeae</i> (gonorrhoea; used with other antibiotics)</li><li><i>Salmonella</i> Typhi (typhoid; unlicensed use, resistant strains)</li><li><i>Staphylococcus aureus</i> (skin infections; naturally sensitive, but some strains are resistant)</li></ul><p><b>Laboratory data only</b> (clinical value not known)</p><ul><li><i>Bordetella pertussis</i> (whooping cough)</li><li><i>Legionella pneumophila</i> (Legionnaires' disease)</li></ul><p>A strain resistant to erythromycin is also resistant to azithromycin. Resistance in Tanzania may be higher; local data are lacking.</p>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "373-374"
+     },
+     {
+      "name": "FDA label (Pfizer, Zithromax)",
+      "status": "fda"
+     },
+     {
+      "name": "Draft",
+      "status": "draft"
+     }
+    ]
+   },
+   {
+    "id": "pk",
+    "title": {
+     "en": "Blood and tissue levels",
+     "sw": "Viwango mwilini"
+    },
+    "html": {
+     "en": "<ul><li>Blood (plasma) levels are very low. Tissue levels are much higher.</li><li>It stays long in the tissues, so it is given once a day.</li></ul>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "373-374"
+     }
+    ]
+   },
+   {
+    "id": "se",
+    "title": {
+     "en": "Side effects",
+     "sw": "Madhara"
+    },
+    "html": {
+     "en": "<p><b>Azithromycin</b></p><ul><li>Common: joint pain (arthralgia).</li><li>Uncommon: numbness, swelling (oedema), sensitivity to sunlight.</li><li>Frequency not known: acute kidney injury, aggression, restlessness (akathisia), haemolytic anaemia, fainting.</li></ul><p><b>All macrolides</b> (class list, not only azithromycin)</p><ul><li>Common: nausea, vomiting, diarrhoea, abdominal discomfort, loss of appetite, headache, dizziness, change of taste, tingling, vision problems, hearing impairment, insomnia, skin reactions, pancreatitis.</li><li>Uncommon: QT prolongation, irregular heartbeat, palpitations, liver disorders, severe skin reactions (SCARs), angioedema, low white cell count, tinnitus, vertigo, thrush (candida).</li><li>Rare: antibiotic-associated colitis, myasthenia gravis, kidney inflammation.</li></ul>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "373-374"
+     }
+    ]
+   },
+   {
+    "id": "int",
+    "title": {
+     "en": "Other drugs (interactions)",
+     "sw": "Dawa nyingine (mwingiliano)"
+    },
+    "html": {
+     "en": "<ul><li>May raise the level of aliskiren, aminophylline, edoxaban, gilteritinib and vinca alkaloids. BNFc marks these as predicted (theoretical).</li><li>With chloroquine: higher risk of serious heart effects (theoretical).</li><li>Warfarin: clotting time may increase; check prothrombin time.</li><li>Nelfinavir: watch for liver enzyme changes and hearing problems.</li><li>Other QT-prolonging drugs: see BNFc Table 9, p.962.</li></ul><p>This list may be incomplete. Table 9 and antimalarials such as artemether-lumefantrine are not yet reviewed.</p>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "1095-1097"
+     },
+     {
+      "name": "FDA label (Pfizer, Zithromax)",
+      "status": "fda"
+     },
+     {
+      "name": "Draft",
+      "status": "draft"
+     }
+    ]
+   },
+   {
+    "id": "caut",
+    "title": {
+     "en": "Do not use / cautions",
+     "sw": "Usitumie / tahadhari"
+    },
+    "html": {
+     "en": "<p><b>Do not use if</b></p><ul><li>Allergy to azithromycin, erythromycin, any macrolide or ketolide.</li><li>Past liver problem (cholestatic jaundice) caused by azithromycin.</li></ul><p><b>Use with caution</b></p><ul><li>Electrolyte disturbance or any risk of QT prolongation.</li><li>Myasthenia gravis (may get worse).</li></ul><p>Stop at once if there is a serious allergic or skin reaction, or signs of hepatitis.</p>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "373-374"
+     },
+     {
+      "name": "FDA label (Pfizer, Zithromax)",
+      "status": "fda"
+     }
+    ]
+   },
+   {
+    "id": "spec",
+    "title": {
+     "en": "Special groups",
+     "sw": "Makundi maalum"
+    },
+    "html": {
+     "en": "<ul><li>Pregnancy: use only if no suitable alternative.</li><li>Breastfeeding: passes into milk; use only if no suitable alternative.</li><li>Liver: caution; consider avoiding in severe liver impairment.</li><li>Kidney: caution if GFR is below 10 mL/min/1.73 m2.</li><li>Age: BNFc doses start at 6 months. FDA label: not established under 6 months (ear, sinus, pneumonia) and under 2 years (pharyngitis, tonsillitis).</li><li>Under 6 weeks: infantile pyloric stenosis has been reported (FDA label: up to 42 days of life). Watch for vomiting or irritability with feeding. For neonates use the neonatal STG, p.243.</li></ul>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "374"
+     },
+     {
+      "name": "FDA label (Pfizer, Zithromax)",
+      "status": "fda"
+     },
+     {
+      "name": "Draft",
+      "status": "draft"
+     }
+    ]
+   },
+   {
+    "id": "max",
+    "title": {
+     "en": "Maximum doses",
+     "sw": "Dozi za juu"
+    },
+    "html": {
+     "en": "<ul><li><b>Highest dose in a multi-day course:</b> 500 mg per dose (10 mg/kg and 12 mg/kg schemes).</li><li><b>Highest single (one-time) dose:</b> 1 g for chlamydia, 2 g for gonorrhoea (BNFc); 2 g for trachoma (STG 2026).</li><li><b>Usual adult dose:</b> 500 mg once daily (BNFc, 12 to 17 years).</li></ul>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "374"
+     },
+     {
+      "name": "STG-NEMLIT 7th edition 2026",
+      "status": "stg2026",
+      "page": "~340"
+     }
+    ]
+   },
+   {
+    "id": "forms",
+    "title": {
+     "en": "Forms and strengths",
+     "sw": "Aina na nguvu"
+    },
+    "html": {
+     "en": "<ul><li>Oral suspension 200 mg/5 ml.</li><li>Tablets 250 mg and 500 mg.</li><li>Capsules 250 mg (UK).</li><li>Other strengths exist: choose \"Other (enter it)\" when you pick the strength.</li></ul>"
+    },
+    "sources": [
+     {
+      "name": "BNFc 2022-2023 (British National Formulary for Children)",
+      "status": "bnfc",
+      "page": "374"
+     }
+    ]
+   },
+   {
+    "id": "status",
+    "title": {
+     "en": "Review status",
+     "sw": "Hali ya ukaguzi"
+    },
+    "html": {
+     "en": "<p>Draft. Not yet reviewed by Maria R.</p><p>Sources used: BNFc 2022-2023, FDA label (Pfizer, Zithromax), StatPearls, STG 2026, STG 2017.</p>"
+    },
+    "sources": [
+     {
+      "name": "Draft",
+      "status": "draft"
+     }
+    ]
+   }
+  ]
+ }
 }
